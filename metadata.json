@@ -1,0 +1,6 @@
+{
+  "name": "PixelOS VM Studio",
+  "description": "GitHub Actions pipeline builder and verifier for packaging a KernelSU-rooted PixelOS 17 Android Portable VM optimized for Windows x64.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

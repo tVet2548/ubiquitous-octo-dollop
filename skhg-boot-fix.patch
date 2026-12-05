@@ -1,0 +1,709 @@
+diff --git a/.github/workflows/build-launcher.yml b/.github/workflows/build-launcher.yml
+index e03c9b9..5a1a421 100644
+--- a/.github/workflows/build-launcher.yml
++++ b/.github/workflows/build-launcher.yml
+@@ -82,6 +82,7 @@ jobs:
+         run: |
+           $ErrorActionPreference = "Stop"
+           python -m py_compile launcher/pixelos_launcher.py
++          python launcher/test_launcher.py
+           pyinstaller `
+             --noconfirm `
+             --clean `
+@@ -119,7 +120,7 @@ jobs:
+             "custom_width": 1080,
+             "custom_height": 2400,
+             "custom_dpi": 420,
+-            "root_mode": "ksu",
++            "root_mode": "stock",
+             "ui_boost": true,
+             "watchdog_enabled": true,
+             "auto_scrcpy": true,
+@@ -154,7 +155,7 @@ jobs:
+             ### PixelOS 17 Desktop Control Center (`PixelOS_Launcher.exe`)
+             - **Zero-Install Portable**: Extract `PixelOS_Launcher_Portable.zip` directly into `PixelOS17_Portable/` or `Google_Android17_Portable/` alongside `emulator/` and `rom_data/`.
+             - **Bundled Scrcpy**: Includes latest `Genymobile/scrcpy` (win64) in `tools/scrcpy/` pre-configured with H.264 + Direct3D rendering for Intel HD 4000 (`0x0162`).
+-            - **Features**: Emulator v37 `Virt` + Single-Thread TCG defaults (3c / 2560MB), 180s post-`audit: 1403` diagnostics + KSU-preserving OOM auto-fallback, SwiftShader / ANGLE DX11 DLL switcher, Stock/KernelSU switcher, Drag & Drop `.apk`/`.apks`/`.xapk` installer, GSF ID extractor, and `+10GB` sparse userdata expansion.
++            - **Features**: Emulator v37 `Virt` + Single-Thread TCG defaults (3c / 2560MB), CPU-aware post-`audit: 1403` stall detection + automatic Stock-vs-KernelSU A/B retry, OOM auto-fallback, SwiftShader / ANGLE DX11 DLL switcher, Stock (default) / KernelSU switcher, Drag & Drop `.apk`/`.apks`/`.xapk` installer, GSF ID extractor, and `+10GB` sparse userdata expansion.
+           files: |
+             dist/PixelOS_Launcher.exe
+             dist/PixelOS_Launcher_Portable.zip
+diff --git a/.github/workflows/build-portable-vm.yml b/.github/workflows/build-portable-vm.yml
+index 10fbd8d..599ce0f 100644
+--- a/.github/workflows/build-portable-vm.yml
++++ b/.github/workflows/build-portable-vm.yml
+@@ -56,7 +56,7 @@ on:
+           - "v37.3.10"
+           - "v32.1.15"
+       tcg_mode:
+-        description: "QEMU TCG threading mode ('single' prevents KernelSU second_stage deadlock)"
++        description: "QEMU TCG threading mode ('single' is the conservative default; 'multi' is faster but unverified. The stall after 'audit: type=1403' was reproduced with BOTH modes, so it is not caused by this setting)"
+         required: true
+         type: choice
+         default: "single"
+@@ -388,8 +388,8 @@ jobs:
+             - **Emulator Engine**: Android Emulator track `${{ env.EMULATOR_TRACK }}` (ARM64 `virt` + `-accel tcg,thread=${{ env.TCG_MODE }}`)
+             - **GKI & KernelSU**: `${{ env.GKI_PREFERENCE }}` · `tiann/KernelSU` `${{ env.KSU_RELEASE_TAG }}` (vermagic-verified LKM + `KernelSU.apk`, plus Stock `ramdisk_stock.img`)
+             - **Hardware Target**: Intel Core i5-3475S (`${{ env.VM_CORES }}` cores, `${{ env.VM_MEMORY_MB }}MB` RAM) + Intel HD 4000 (`0x0162`, `-gpu ${{ env.GPU_BACKEND }}`)
+-            - **Storage**: 2GB sparse `userdata.img` + automatic first-boot NTFS `compact /c`
+-            - **Startup**: Extract `.7z.001` with 7-Zip, then run `Start_PixelOS17.bat` (`--stock`, `--safe`, `--angle`, `--turbo`) or `PixelOS_Launcher.exe`.
++            - **Storage**: 2GB sparse `userdata.img` + opt-in NTFS `compact /c` (`--compact`)
++            - **Startup**: Extract `.7z.001` with 7-Zip, then run `Start_PixelOS17.bat` (default Stock boot; `--ksu`, `--safe`, `--angle`, `--turbo`, `--compact`) or `PixelOS_Launcher.exe`.
+           files: |
+             /tmp/vm_build/release/*.7z*
+             /tmp/vm_build/release/SHA256SUMS.txt
+diff --git a/BOOT_DIAGNOSIS.md b/BOOT_DIAGNOSIS.md
+new file mode 100644
+index 0000000..231344e
+--- /dev/null
++++ b/BOOT_DIAGNOSIS.md
+@@ -0,0 +1,52 @@
++# Chẩn đoán treo sau `audit: type=1403` (PixelOS 17 Portable)
++
++## Bằng chứng đã có (từ 2 log trong `public/assets/aistudio/` + log bạn gửi)
++
++| Cấu hình đã thử | Kết quả |
++|---|---|
++| virt, `-cpu max`, `tcg=multi`, ramdisk KSU | treo sau 1403 |
++| virt, a57, `tcg=single`, 3 nhân, SwiftShader, ramdisk KSU | treo sau 1403 |
++| virt, a57, `tcg=single`, 3 nhân, ANGLE, ramdisk KSU | treo sau 1403 |
++| virt, a57, `tcg=single`, 4 nhân, ramdisk KSU | treo sau 1403 |
++| mọi lần "fallback Stock" ở bản cũ | **chết ngay** `PCI bus not available for virtio-snd-pci / hda` (máy `ranchu` không có PCI bus) → chưa bao giờ thật sự boot Stock |
++
++Kết luận có cơ sở:
++
++1. **Không phải TCG threading** (multi và single đều treo y hệt) → workflow cũ ghi sai.
++2. **Chưa chứng minh được KernelSU là thủ phạm**: chưa từng có lần boot Stock + `virt`.
++3. QEMU rảnh (0–1,4 % CPU) và RAM đứng yên (451 MB) = guest bị **chặn**, không phải chậm.
++4. Vùng treo: sau khi nạp policy, trước dòng đầu tiên của `init second_stage`
++   (`restorecon /system/bin/init` → `execv` → khởi tạo log). Ứng viên: hook `execve` của KernelSU,
++   `restorecon`/`file_contexts`, hoặc policy `precompiled_sepolicy` do CI tự dựng.
++
++## Cách chạy phép thử (launcher mới tự làm)
++
++Khi treo với KernelSU, launcher tự chạy lại bằng ramdisk **Stock** ("A/B"):
++
++- Stock boot được → KernelSU là thủ phạm. Launcher tự đặt Chế độ Root = Stock.
++- Stock cũng treo → KernelSU vô tội; nghi SELinux/exec init/`system.img`. Gửi 2 file
++  `data/boot_primary.log` và `data/boot_ab-stock.log` để tìm tiếp.
++
++Không dùng launcher: `Start_PixelOS17.bat` (mặc định Stock) hoặc `Start_PixelOS17.bat --ksu`.
++
++Nếu chạy bằng `.bat`: bấm vào cửa sổ console sẽ vào chế độ Select và **đóng băng QEMU** (CPU 0 %).
++Nhấn `Esc`/`Enter` nếu thấy tiêu đề cửa sổ có chữ "Select".
++
++## Kỳ vọng hiệu năng (nói thẳng)
++
++Android 17 ARM64 chạy bằng TCG (dịch lệnh) trên i5-3475S (Ivy Bridge, 2012) **sẽ không mượt**:
++boot lạnh mất vài chục phút, UI chậm. Không cờ nào sửa được điều đó. Những gì có tác dụng thật:
++
++- Emulator v37 **tự nâng RAM lên 4096 MB** cho API 37 dù cấu hình 2560/3072 → máy 8 GB + tiny11 sát giới hạn
++  (từng gặp `failed to allocate 268435456 bytes`). Đóng ứng dụng khác, để pagefile tự động.
++- NTFS compression (`compact /c`) trên `system.img`/`userdata.img` làm mỗi lần đọc tốn CPU giải nén →
++  đã chuyển thành tuỳ chọn `--compact`. Nếu đã nén: `compact /u "rom_data\*.img"`.
++- `thread=multi` (`--turbo`) có thể nhanh hơn nhưng **chưa kiểm chứng** trên cấu hình này; chỉ thử sau khi đã boot được.
++- Launcher giờ chờ ADB tối đa 900 s và `sys.boot_completed` 1800 s (trước đây 360 s / 480 s,
++  dễ cắt ngang một lần boot đang chạy bình thường).
++
++## Lưu ý về `system.img`
++
++`system.img` của OneOS PixelOS POCO F7 không phải GSI thuần: pipeline chỉ lấy phân vùng `system`, nên
++`system_ext` / `product` bị thiếu (log: `DM_DEV_STATUS failed for system_ext/product`). init vẫn chạy
++được, nhưng SystemUI (nằm trong `system_ext`) sẽ không có nếu ROM tách riêng các phân vùng đó.
+diff --git a/launcher/pixelos_launcher.py b/launcher/pixelos_launcher.py
+index cd965cc..879e399 100644
+--- a/launcher/pixelos_launcher.py
++++ b/launcher/pixelos_launcher.py
+@@ -29,6 +29,7 @@ import zipfile
+ 
+ import customtkinter as ctk
+ 
++
+ try:
+     import windnd  # type: ignore
+     HAS_WINDND = True
+@@ -36,6 +37,63 @@ except Exception:
+     HAS_WINDND = False
+ 
+ 
++# ==============================================================================
++# Stall detection after 'audit: type=1403' (SELinux policy loaded, init second_stage not started)
++# ==============================================================================
++# Why CPU time matters: under TCG a slow-but-working guest burns a full host core
++# (>= ~15 CPU-s per 60 s). A deadlocked guest idles in WFI and burns almost nothing
++# (observed 0-1.4% of 4 cores = < ~3.5 CPU-s per 60 s). Output silence alone cannot tell them apart.
++STALL_MIN_ELAPSED = 120.0  # s since 1403 before any verdict
++STALL_MIN_QUIET = 60.0     # s without any kernel/init output
++STALL_FORCE_IDLE = 240.0   # s since 1403: idle verdict even if some output keeps trickling
++BUSY_HARD_LIMIT = 900.0    # s: a CPU-busy guest may run this long before we give up
++CPU_WINDOW_S = 60.0        # CPU is sampled over this window
++CPU_BUSY_DELTA = 8.0       # CPU-seconds gained inside the window => guest is really executing
++
++IDLE = "idle"
++BUSY_TIMEOUT = "busy_timeout"
++
++
++def classify_stall(elapsed: float, quiet: float, cpu_delta: float | None) -> str | None:
++    """Verdict for a guest that printed 1403 but never reached second_stage.
++
++    elapsed:   seconds since 1403.
++    quiet:     seconds since the last kernel/init output line.
++    cpu_delta: host CPU-seconds used by qemu over the last CPU_WINDOW_S, or None if unknown.
++    Returns None (keep waiting), IDLE (deadlock-like) or BUSY_TIMEOUT (working but hopeless).
++    """
++    if elapsed < STALL_MIN_ELAPSED:
++        return None
++    if cpu_delta is not None and cpu_delta >= CPU_BUSY_DELTA:
++        return BUSY_TIMEOUT if elapsed >= BUSY_HARD_LIMIT else None
++    if quiet >= STALL_MIN_QUIET or elapsed >= STALL_FORCE_IDLE:
++        return IDLE
++    return None
++
++
++def process_cpu_seconds(proc: subprocess.Popen | None) -> float | None:
++    """Kernel+user CPU seconds of a Popen child (Windows only; None elsewhere or on error)."""
++    if sys.platform != "win32" or proc is None:
++        return None
++    try:
++        handle = getattr(proc, "_handle", None)
++        if not handle:
++            return None
++        ft = [wintypes.FILETIME() for _ in range(4)]  # creation, exit, kernel, user
++        ok = ctypes.windll.kernel32.GetProcessTimes(
++            wintypes.HANDLE(int(handle)), *[ctypes.byref(x) for x in ft]
++        )
++        if not ok:
++            return None
++
++        def secs(f: wintypes.FILETIME) -> float:
++            return ((f.dwHighDateTime << 32) | f.dwLowDateTime) / 1e7
++
++        return secs(ft[2]) + secs(ft[3])
++    except Exception:
++        return None
++
++
+ # ==============================================================================
+ # Portable Path Resolution & Persistent Config
+ # ==============================================================================
+@@ -63,6 +121,9 @@ EXPAND_PENDING_FLAG = ROM_DATA_DIR / ".expand_userdata_pending"
+ 
+ HOST_CPU_MAX = max(1, os.cpu_count() or 4)
+ DEFAULT_CORES = min(3, HOST_CPU_MAX)
++# Cold boot of Android 17 under ARM64-on-x86 TCG takes many minutes; 360s/480s cut off healthy boots.
++ADB_WAIT_S = 900
++BOOT_COMPLETE_WAIT_S = 1800
+ 
+ RESOLUTION_PRESETS: dict[str, tuple[int, int, int] | None] = {
+     "Native / Default": None,
+@@ -79,7 +140,7 @@ DEFAULT_CONFIG: dict = {
+     "custom_width": 1080,
+     "custom_height": 2400,
+     "custom_dpi": 420,
+-    "root_mode": "ksu",
++    "root_mode": "stock",
+     "ui_boost": True,
+     "watchdog_enabled": True,
+     "auto_scrcpy": True,
+@@ -868,7 +929,7 @@ class PixelOSLauncherApp(ctk.CTk):
+ 
+         root_label = (
+             "Boot với KernelSU (Rooted)"
+-            if self.cfg.get("root_mode", "ksu") == "ksu"
++            if self.cfg.get("root_mode", "stock") == "ksu"
+             else "Boot Thường (Stock / No-KSU)"
+         )
+         self.root_switch.set(root_label)
+@@ -1186,7 +1247,7 @@ class PixelOSLauncherApp(ctk.CTk):
+             )
+             return
+ 
+-        use_ksu = self.cfg.get("root_mode", "ksu") == "ksu"
++        use_ksu = self.cfg.get("root_mode", "stock") == "ksu"
+         pending_expand = EXPAND_PENDING_FLAG.is_file()
+         if pending_expand and not use_ksu:
+             use_ksu = True
+@@ -1360,9 +1421,11 @@ class PixelOSLauncherApp(ctk.CTk):
+             )
+             no_audio_flag = True
+         elif qemu_profile == "ranchu_legacy":
+-            machine_type = "ranchu"
++            # type=ranchu has no PCI bus: virtio-snd-pci/hda abort QEMU at start-up in every recorded log.
++            machine_type = "virt"
+             feature_flags = "-WindowsHypervisorPlatform,-Vulkan,-VirtioVsockPipe,-VirtioInput"
+             no_audio_flag = False
++            self._log("[CẢNH BÁO] Hồ sơ 'Ranchu' không chạy được trên Emulator v37 (thiếu PCI bus) -> dùng machine=virt.")
+         else:
+             machine_type = "virt"
+             feature_flags = "-WindowsHypervisorPlatform,-Vulkan,-VirtioVsockPipe,-VirtioInput"
+@@ -1420,7 +1483,7 @@ class PixelOSLauncherApp(ctk.CTk):
+             f"tcg={tcg_mode}, gpu={gpu_backend}, profile={qemu_profile}, "
+             f"selinux={'permissive' if selinux_permissive else 'enforcing'})"
+         )
+-        boot_log_path = DATA_DIR / "last_emulator_boot.log"
++        boot_log_path = DATA_DIR / f"boot_{attempt_label.lower()}.log"
+         recent_lines: deque[str] = deque(maxlen=150)
+         last_milestone = {"line": ""}
+         fatal_err = {"msg": ""}
+@@ -1577,7 +1640,8 @@ class PixelOSLauncherApp(ctk.CTk):
+         threading.Thread(target=_drain_emu_output, args=(self.emulator_proc,), daemon=True).start()
+ 
+         adb_ready = False
+-        for tick in range(360):
++        cpu_hist: deque[tuple[float, float]] = deque(maxlen=int(CPU_WINDOW_S // 5) + 1)
++        for tick in range(ADB_WAIT_S):
+             if self.stop_requested.is_set():
+                 return "stopped"
+ 
+@@ -1587,14 +1651,26 @@ class PixelOSLauncherApp(ctk.CTk):
+                 elapsed_1403 = now_mono - t_1403
+                 last_out = stage_ts["last_kmsg_output"]
+                 quiet_secs = (now_mono - last_out) if last_out is not None else elapsed_1403
+-                if elapsed_1403 >= 180.0 and (quiet_secs >= 30.0 or elapsed_1403 >= 240.0):
+-                    if stage_ts["early_init_trace"] is None:
++                if tick % 5 == 0:
++                    cpu_now = process_cpu_seconds(self.emulator_proc)
++                    if cpu_now is not None:
++                        cpu_hist.append((now_mono, cpu_now))
++                cpu_delta = None
++                if len(cpu_hist) >= cpu_hist.maxlen and cpu_hist[-1][0] - cpu_hist[0][0] >= CPU_WINDOW_S - 6:
++                    cpu_delta = cpu_hist[-1][1] - cpu_hist[0][1]
++                verdict = classify_stall(elapsed_1403, quiet_secs, cpu_delta)
++                if verdict is not None:
++                    cpu_txt = "không đo được" if cpu_delta is None else f"+{cpu_delta:.1f}s CPU/{int(CPU_WINDOW_S)}s"
++                    trace = "có" if stage_ts["early_init_trace"] is not None else "KHÔNG có"
++                    if verdict == IDLE:
+                         raise RuntimeError(
+-                            "STALL_AFTER_1403: Quá 180s sau 'audit: type=1403' nhưng không nhận được dấu vết "
+-                            "'pixelos-vm: second_stage early-init' (có thể kẹt tại SetupSelinux -> second_stage hoặc hook KernelSU)."
++                            f"STALL_AFTER_1403: {int(elapsed_1403)}s sau 'audit: type=1403' init second_stage chưa chạy; "
++                            f"QEMU rảnh (CPU {cpu_txt}, im lặng {int(quiet_secs)}s) => guest bị chặn/deadlock, KHÔNG phải chậm. "
++                            f"Dấu vết 'pixelos-vm: second_stage': {trace}."
+                         )
+                     raise RuntimeError(
+-                        "STALL_AFTER_1403: Quá 180s sau 'audit: type=1403' và không còn log init mới (treo trong second_stage)."
++                        f"STALL_AFTER_1403: quá {int(BUSY_HARD_LIMIT)}s sau 'audit: type=1403' dù QEMU còn chạy (CPU {cpu_txt}); "
++                        "guest chậm bất thường trên TCG."
+                     )
+ 
+             if fatal_event.is_set():
+@@ -1643,13 +1719,13 @@ class PixelOSLauncherApp(ctk.CTk):
+                     except Exception:
+                         pass
+                 hint = f" | {last_milestone['line']}" if last_milestone["line"] else ""
+-                self._log(f"[BOOT] Đang chờ ADB ({tick}s/360s)...{hint}")
++                self._log(f"[BOOT] Đang chờ ADB ({tick}s/{ADB_WAIT_S}s)...{hint}")
+             time.sleep(1.0)
+ 
+         if not adb_ready:
+             tail = " | ".join(list(recent_lines)[-6:])
+             raise RuntimeError(
+-                f"Hết thời gian chờ ADB nhận diện thiết bị ảo (360s). Xem {boot_log_path}. Log cuối: {tail[-320:]}"
++                f"Hết thời gian chờ ADB nhận diện thiết bị ảo ({ADB_WAIT_S}s). Xem {boot_log_path}. Log cuối: {tail[-320:]}"
+             )
+ 
+         self._set_state("starting_services", "TRẠNG THÁI: ĐANG KHỞI ĐỘNG ANDROID SERVICES...", "#38BDF8")
+@@ -1657,7 +1733,7 @@ class PixelOSLauncherApp(ctk.CTk):
+ 
+         seen_logcat: deque[str] = deque(maxlen=200)
+         booted = False
+-        for tick in range(320):
++        for tick in range(int(BOOT_COMPLETE_WAIT_S / 1.5)):
+             if self.stop_requested.is_set() or (self.emulator_proc and self.emulator_proc.poll() is not None):
+                 return "stopped"
+             res = self._run_adb(["shell", "getprop", "sys.boot_completed"], timeout=6)
+@@ -1686,7 +1762,7 @@ class PixelOSLauncherApp(ctk.CTk):
+             time.sleep(1.5)
+ 
+         if not booted:
+-            raise RuntimeError("Android không hoàn tất boot trong thời gian quy định (480s).")
++            raise RuntimeError(f"Android không hoàn tất boot trong thời gian quy định ({BOOT_COMPLETE_WAIT_S}s).")
+ 
+         elapsed = time.monotonic() - (self.boot_start_time or time.monotonic())
+         self._log(f"Boot hoàn tất sau {elapsed:.1f} giây!")
+@@ -1744,6 +1820,47 @@ class PixelOSLauncherApp(ctk.CTk):
+                 self.emulator_proc = None
+ 
+             auto_fallback = bool(self.cfg.get("auto_fallback", True)) and not self.stop_requested.is_set()
++
++            # A/B isolation: a stall after 'audit: type=1403' with KernelSU loaded must be re-tried with the
++            # Stock ramdisk. Re-trying KernelSU (old behaviour) can never tell KernelSU apart from init/SELinux.
++            stalled = str(exc).startswith("STALL_AFTER_1403")
++            stock_ramdisk = ROM_DATA_DIR / "ramdisk_stock.img"
++            if auto_fallback and stalled and use_ksu and stock_ramdisk.is_file():
++                self._log(f"[A/B] {exc}")
++                self._log("[A/B] Thử lại với ramdisk STOCK (không KernelSU) + Virt Single-Thread để cô lập nguyên nhân...")
++                ab_cfg = dict(primary_cfg)
++                ab_cfg.update(tcg_mode="single", cpu_max=False, qemu_profile="virt_compat")
++                self.boot_start_time = time.monotonic()
++                self._set_state("booting_kernel", "TRẠNG THÁI: A/B - BOOT STOCK...", "#F59E0B")
++                time.sleep(1.5)
++                try:
++                    self._run_vm_attempt(stock_ramdisk, False, False, preset, w, h, dpi, ab_cfg, "AB-STOCK")
++                    self.cfg["root_mode"] = "stock"
++                    save_config(self.cfg)
++                    self._log(
++                        "[A/B] KẾT LUẬN: Stock boot được, KernelSU làm treo init. Đã đặt Chế độ Root = Stock "
++                        "(chọn lại 'KernelSU' trong UI chỉ khi đã có bản LKM mới)."
++                    )
++                    return
++                except Exception as ab_exc:
++                    if self.emulator_proc and self.emulator_proc.poll() is None:
++                        kill_process_tree(self.emulator_proc.pid)
++                        self.emulator_proc = None
++                    if str(ab_exc).startswith("STALL_AFTER_1403"):
++                        self._log(
++                            "[A/B] KẾT LUẬN: Stock cũng treo đúng chỗ cũ => KernelSU KHÔNG phải nguyên nhân. "
++                            "Nghi vấn còn lại: SELinux precompiled_sepolicy tự dựng, restorecon/exec init, hoặc "
++                            "system.img thiếu system_ext/product. Gửi data/boot_primary.log và data/boot_ab-stock.log."
++                        )
++                    exc = ab_exc
++                    auto_fallback = False  # same stall again; lowmem/virt retries cannot change the outcome
++            elif auto_fallback and stalled:
++                self._log(
++                    "[A/B] Đã boot không-KernelSU mà vẫn treo sau 1403 => lỗi nằm ở SELinux/init/system image, "
++                    "không phải KernelSU và không phải TCG/RAM. Bỏ qua các fallback giảm cấu hình (vô ích)."
++                )
++                auto_fallback = False
++
+             is_already_lowmem = (
+                 primary_cfg.get("qemu_profile") == "virt_lowmem"
+                 and int(primary_cfg.get("cpu_cores", 3)) <= 2
+@@ -1805,6 +1922,7 @@ class PixelOSLauncherApp(ctk.CTk):
+                     exc = fb_exc
+ 
+             self._log(f"[LỖI VM] {exc}")
++            self._log(f"[LỖI VM] Log từng lần thử: {DATA_DIR}\\boot_primary.log, boot_ab-stock.log, boot_safe-fallback.log")
+             self._set_state("error", "TRẠNG THÁI: LỖI KHỞI CHẠY", "#EF4444")
+             self.ui_queue.put(("btn_state", ("Khởi Chạy VM", "#2563EB", "#1D4ED8")))
+ 
+diff --git a/launcher/test_launcher.py b/launcher/test_launcher.py
+new file mode 100644
+index 0000000..87fcc4d
+--- /dev/null
++++ b/launcher/test_launcher.py
+@@ -0,0 +1,128 @@
++"""Headless tests for the launcher: stall classification + _vm_worker A/B fallback flow.
++
++No GUI, no emulator, no pytest. Run: python launcher/test_launcher.py
++"""
++import sys
++import tempfile
++import types
++from pathlib import Path
++from unittest import mock
++
++# --- stub GUI deps so the module imports headless ---------------------------------
++ctk = types.ModuleType("customtkinter")
++ctk.CTk = type("CTk", (), {})
++sys.modules["customtkinter"] = ctk
++for name in ("tkinter", "tkinter.filedialog", "tkinter.messagebox", "windnd"):
++    sys.modules.setdefault(name, types.ModuleType(name))
++sys.modules["tkinter"].filedialog = sys.modules["tkinter.filedialog"]
++sys.modules["tkinter"].messagebox = sys.modules["tkinter.messagebox"]
++
++sys.path.insert(0, str(Path(__file__).parent))
++import pixelos_launcher as pl  # noqa: E402
++
++
++# ---- classify_stall / process_cpu_seconds ------------------------------------------
++IDLE, BUSY_TIMEOUT = pl.IDLE, pl.BUSY_TIMEOUT
++classify_stall, process_cpu_seconds = pl.classify_stall, pl.process_cpu_seconds
++# Too early: never a verdict, whatever the CPU says.
++assert classify_stall(30, 30, 0.0) is None
++assert classify_stall(119, 119, 0.0) is None
++
++# Observed real case: idle CPU (~2 CPU-s/min), silent -> deadlock-like.
++assert classify_stall(125, 70, 2.0) == IDLE
++# Idle but output still trickling: wait until the force limit.
++assert classify_stall(150, 10, 2.0) is None
++assert classify_stall(240, 10, 2.0) == IDLE
++# CPU unknown (non-Windows / handle error) behaves like idle rules.
++assert classify_stall(130, 65, None) == IDLE
++assert classify_stall(130, 10, None) is None
++
++# Slow-but-working guest (full core, ~55 CPU-s/min) must NOT be killed early...
++assert classify_stall(300, 120, 55.0) is None
++assert classify_stall(899, 500, 55.0) is None
++# ...but is given up on at the hard limit.
++assert classify_stall(900, 500, 55.0) == BUSY_TIMEOUT
++
++# Boundary: exactly at the busy threshold counts as busy.
++assert classify_stall(300, 120, 8.0) is None
++assert classify_stall(300, 120, 7.99) == IDLE
++
++# Non-Windows hosts must not raise.
++assert process_cpu_seconds(None) is None
++
++
++# ---- _vm_worker A/B flow -------------------------------------------------------------
++tmp = Path(tempfile.mkdtemp())
++(tmp / "ramdisk_stock.img").write_bytes(b"x")
++(tmp / "ramdisk_ksu.img").write_bytes(b"x")
++pl.ROM_DATA_DIR = tmp
++pl.save_config = lambda cfg: None
++pl.time.sleep = lambda _s: None
++pl.kill_process_tree = lambda _pid: None
++
++STALL = RuntimeError("STALL_AFTER_1403: idle")
++
++
++def make_app(cfg):
++    app = pl.PixelOSLauncherApp.__new__(pl.PixelOSLauncherApp)
++    app.cfg = dict(cfg)
++    app.emulator_proc = None
++    app.stop_requested = mock.Mock(is_set=lambda: False)
++    app.boot_start_time = 0.0
++    app.logs = []
++    app._log = app.logs.append
++    app._set_state = lambda *a, **k: None
++    app.ui_queue = mock.Mock()
++    return app
++
++
++def run(cfg, use_ksu, behaviours):
++    """behaviours: label -> exception to raise, or None for success."""
++    app = make_app(cfg)
++    calls = []
++
++    def fake_attempt(ramdisk, ksu, pend, preset, w, h, dpi, acfg, label):
++        calls.append((label, ramdisk.name, ksu))
++        exc = behaviours.get(label)
++        if exc is not None:
++            raise exc
++        return "ready"
++
++    app._run_vm_attempt = fake_attempt
++    ramdisk = tmp / ("ramdisk_ksu.img" if use_ksu else "ramdisk_stock.img")
++    app._vm_worker(ramdisk, use_ksu, False, "Native / Default", 1080, 2400, 420)
++    return app, calls
++
++
++BASE = dict(pl.DEFAULT_CONFIG, auto_fallback=True)
++
++# 1. KSU stalls, Stock boots -> exactly KSU then Stock, root_mode switched to stock.
++app, calls = run(dict(BASE, root_mode="ksu"), True, {"PRIMARY": STALL})
++assert calls == [("PRIMARY", "ramdisk_ksu.img", True), ("AB-STOCK", "ramdisk_stock.img", False)], calls
++assert app.cfg["root_mode"] == "stock"
++assert any("KernelSU làm treo init" in m for m in app.logs)
++
++# 2. KSU stalls, Stock stalls too -> no pointless lowmem retries, verdict says KSU is innocent.
++app, calls = run(dict(BASE, root_mode="ksu"), True, {"PRIMARY": STALL, "AB-STOCK": STALL})
++assert [c[0] for c in calls] == ["PRIMARY", "AB-STOCK"], calls
++assert any("KernelSU KHÔNG phải nguyên nhân" in m for m in app.logs)
++assert any("[LỖI VM]" in m for m in app.logs)
++
++# 3. Stock primary stalls -> no retries at all.
++app, calls = run(dict(BASE, root_mode="stock"), False, {"PRIMARY": STALL})
++assert [c[0] for c in calls] == ["PRIMARY"], calls
++
++# 4. Non-stall failure (OOM) keeps the old low-memory fallback and keeps the user's ramdisk.
++oom = RuntimeError("QEMU lỗi khởi động: failed to allocate 268435456 bytes")
++app, calls = run(dict(BASE, root_mode="ksu"), True, {"PRIMARY": oom})
++assert [c[0] for c in calls] == ["PRIMARY", "SAFE-FALLBACK"], calls
++assert calls[1][1] == "ramdisk_ksu.img"
++
++# 5. auto_fallback off -> single attempt even on stall.
++app, calls = run(dict(BASE, root_mode="ksu", auto_fallback=False), True, {"PRIMARY": STALL})
++assert [c[0] for c in calls] == ["PRIMARY"], calls
++
++# 6. Default config now boots Stock first.
++assert pl.DEFAULT_CONFIG["root_mode"] == "stock"
++
++print("launcher: all asserts passed")
+diff --git a/portable/Start_PixelOS17.bat b/portable/Start_PixelOS17.bat
+index 9a8e0de..093e6df 100644
+--- a/portable/Start_PixelOS17.bat
++++ b/portable/Start_PixelOS17.bat
+@@ -18,12 +18,16 @@ set "ROM_DIR=%VM_ROOT%\rom_data"
+ 
+ if "%~1"=="--post-boot" goto :post_boot
+ 
+-:: Parse optional runtime switches: --stock, --safe, --turbo, --angle, --swiftshader
+-set "USE_STOCK=0"
++:: Parse optional runtime switches: --ksu, --stock, --safe, --turbo, --angle, --swiftshader, --compact
++:: Default boots the Stock ramdisk: KernelSU has never been seen booting past 'audit: type=1403'.
++set "USE_STOCK=1"
++set "DO_COMPACT=0"
+ set "GPU_MODE=__GPU_BACKEND__"
+ set "QEMU_EXTRA=__QEMU_TCG_FLAGS__"
+ for %%A in (%*) do (
+     if /i "%%~A"=="--stock" set "USE_STOCK=1"
++    if /i "%%~A"=="--ksu" set "USE_STOCK=0"
++    if /i "%%~A"=="--compact" set "DO_COMPACT=1"
+     if /i "%%~A"=="--safe" set "QEMU_EXTRA=-qemu -machine type=virt -accel tcg,thread=single -no-reboot"
+     if /i "%%~A"=="--turbo" set "QEMU_EXTRA=-qemu -machine type=virt -cpu max -accel tcg,thread=multi -no-reboot"
+     if /i "%%~A"=="--angle" set "GPU_MODE=angle_indirect"
+@@ -72,7 +76,7 @@ if not exist "%QEMU_EXE%" (
+ echo ============================================================================
+ echo   Portable Android VM __VM_DISPLAY_NAME__ (QEMU ARM64 + %BOOT_TAG%)
+ echo   Host Target: i5-3475S + Intel HD 4000 (0x0162) ^| __VM_CORES__ Cores / __VM_MEMORY_MB__ MB ^| GPU: %GPU_MODE% ^| API %API_LEVEL%
+-echo   Options: --stock ^| --safe ^| --turbo ^| --angle ^| --swiftshader
++echo   Options: --ksu ^| --stock ^(default^) ^| --safe ^| --turbo ^| --angle ^| --swiftshader ^| --compact
+ echo ============================================================================
+ echo.
+ 
+@@ -110,8 +114,9 @@ if /i "%GPU_MODE%"=="angle_indirect" (
+     set "PATH=%SWIFT_DIR%;%QT_LIB_DIR%;%LIB64_DIR%;%QEMU_DIR%;%EMU_DIR%;%PATH%"
+ )
+ 
+-:: One-time NTFS transparent compression to save ~4GB disk space on Windows
+-if not exist "%ROM_DIR%\.ntfs_compacted" (
++:: Opt-in only (--compact): NTFS compression makes every random read of system.img/userdata.img
++:: pay a decompression cost on the same CPU that TCG needs. Undo with: compact /u "rom_data\*.img"
++if "%DO_COMPACT%"=="1" if not exist "%ROM_DIR%\.ntfs_compacted" (
+     echo [STORAGE] Running first-boot NTFS compression on system.img and userdata.img...
+     if exist "%ROM_DIR%\system.img" compact /c "%ROM_DIR%\system.img" >nul 2>&1
+     if exist "%ROM_DIR%\userdata.img" compact /c "%ROM_DIR%\userdata.img" >nul 2>&1
+diff --git a/src/App.tsx b/src/App.tsx
+index a0e7493..6441779 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -135,7 +135,7 @@ export default function App() {
+           'truncate -s 2G userdata.img && mkfs.ext4 -F -b 4096 -O encrypt,quota -L data userdata.img',
+         ],
+         criticalGuard:
+-          'Prevents Windows 7-Zip sparse expansion bloat; Start_PixelOS17.bat and PixelOS_Launcher.exe run NTFS compact /c on first boot.',
++          'Prevents Windows 7-Zip sparse expansion bloat; Start_PixelOS17.bat only runs NTFS compact /c when started with --compact (off by default: it costs CPU on every disk read).',
+       },
+       {
+         id: 3,
+@@ -165,7 +165,7 @@ export default function App() {
+           `7z a -t7z -mx=1 -mmt=on -v${config.splitVolumeMb}m PortableVM.7z PortableVM`,
+         ],
+         criticalGuard:
+-          'PixelOS Launcher uses -machine type=virt, watches 180s post-audit-1403 stalls with full init/kmsg/logcat streaming, and falls back to 2-core/2048MB Virt LowMem on OOM while keeping KernelSU.',
++          'PixelOS Launcher uses -machine type=virt, detects post-audit-1403 stalls by CPU activity, retries with the Stock ramdisk (A/B vs KernelSU) when KernelSU is loaded, and falls back to 2-core/2048MB Virt LowMem on OOM.',
+       },
+     ],
+     [config, activeVmMode, activeTcgThread],
+diff --git a/src/generators/pipelineTemplates.ts b/src/generators/pipelineTemplates.ts
+index 92464d4..4f5ca92 100644
+--- a/src/generators/pipelineTemplates.ts
++++ b/src/generators/pipelineTemplates.ts
+@@ -1,5 +1,6 @@
+ import buildLauncherYml from '../../.github/workflows/build-launcher.yml?raw';
+ import pixelosLauncherPy from '../../launcher/pixelos_launcher.py?raw';
++import launcherTestPy from '../../launcher/test_launcher.py?raw';
+ import launcherRequirementsTxt from '../../launcher/requirements.txt?raw';
+ import fetchGsiSh from '../../scripts/fetch_gsi.sh?raw';
+ import inspectGsiSh from '../../scripts/inspect_gsi.sh?raw';
+@@ -159,7 +160,7 @@ export const ASSERTION_MATRIX: AssertionRule[] = [
+     id: 'sparse-userdata',
+     stage: 'Stage 2: Partitions',
+     target: 'rom_data/userdata.img (2GB cap)',
+-    check: 'truncate -s 2G + mkfs.ext4 -F -b 4096 -O encrypt,quota -L data + Windows NTFS compact /c',
++    check: 'truncate -s 2G + mkfs.ext4 -F -b 4096 -O encrypt,quota -L data + opt-in Windows NTFS compact /c (--compact)',
+     threshold: '<= 2,147,483,648 bytes virtual (~7.5GB total extracted VM)',
+     onFailure: 'mkfs.ext4 failure or > 2GB size aborts build',
+   },
+@@ -190,8 +191,8 @@ export const ASSERTION_MATRIX: AssertionRule[] = [
+   {
+     id: 'portable-paths',
+     stage: 'Stage 4: Portable VM',
+-    target: 'Virt TCG Launch (3c/2560MB) + 180s Audit-1403 Diagnostics',
+-    check: 'Assert zero __...__ placeholders in Start_PixelOS17.bat, safe -machine type=virt -accel tcg,thread=single defaults, --stock/--safe/--turbo/--angle/--swiftshader flags, su -c id check, and 180s KSU-preserving Virt LowMem fallback',
++    target: 'Virt TCG Launch (3c/2560MB) + CPU-aware Audit-1403 Diagnostics',
++    check: 'Assert zero __...__ placeholders in Start_PixelOS17.bat, safe -machine type=virt -accel tcg,thread=single defaults, --stock/--safe/--turbo/--angle/--swiftshader flags, su -c id check, and Stock-vs-KernelSU A/B retry on audit-1403 stall',
+     threshold: 'All required ROM files, Qt5/Qt6 DLLs, gles_angle, and PE32+ binaries verified',
+     onFailure: 'verify_portable_bundle.sh exits 1',
+   },
+@@ -295,7 +296,7 @@ on:
+           - "v37.3.10"
+           - "v32.1.15"
+       tcg_mode:
+-        description: "QEMU TCG threading mode ('single' prevents KernelSU second_stage deadlock)"
++        description: "QEMU TCG threading mode ('single' is the conservative default; 'multi' is faster but unverified. The stall after 'audit: type=1403' was reproduced with BOTH modes, so it is not caused by this setting)"
+         required: true
+         type: choice
+         default: "${defaultTcgMode}"
+@@ -627,8 +628,8 @@ jobs:
+             - **Emulator Engine**: Android Emulator track \`\${{ env.EMULATOR_TRACK }}\` (ARM64 ${config.machineType} + \`-accel tcg,thread=\${{ env.TCG_MODE }}\`)
+             - **GKI & KernelSU**: \`\${{ env.GKI_PREFERENCE }}\` · \`tiann/KernelSU\` \`\${{ env.KSU_RELEASE_TAG }}\` (vermagic-verified LKM + \`KernelSU.apk\`, plus Stock \`ramdisk_stock.img\`)
+             - **Hardware Target**: Intel Core i5-3475S (\`\${{ env.VM_CORES }}\` cores, \`\${{ env.VM_MEMORY_MB }}MB\` RAM) + Intel HD 4000 (\`0x0162\`, \`-gpu \${{ env.GPU_BACKEND }}\`)
+-            - **Storage**: 2GB sparse \`userdata.img\` + automatic first-boot NTFS \`compact /c\`
+-            - **Startup**: Extract \`.7z.001\` with 7-Zip, then run \`Start_PixelOS17.bat\` (\`--stock\`, \`--safe\`, \`--angle\`, \`--turbo\`) or \`PixelOS_Launcher.exe\`.
++            - **Storage**: 2GB sparse \`userdata.img\` + opt-in NTFS \`compact /c\` (\`--compact\`)
++            - **Startup**: Extract \`.7z.001\` with 7-Zip, then run \`Start_PixelOS17.bat\` (default Stock boot; \`--ksu\`, \`--safe\`, \`--angle\`, \`--turbo\`, \`--compact\`) or \`PixelOS_Launcher.exe\`.
+           files: |
+             /tmp/vm_build/release/*.7z*
+             /tmp/vm_build/release/SHA256SUMS.txt
+@@ -682,12 +683,16 @@ set "ROM_DIR=%VM_ROOT%\\rom_data"
+ 
+ if "%~1"=="--post-boot" goto :post_boot
+ 
+-:: Parse optional runtime switches: --stock, --safe, --turbo, --angle, --swiftshader
+-set "USE_STOCK=0"
++:: Parse optional runtime switches: --ksu, --stock, --safe, --turbo, --angle, --swiftshader, --compact
++:: Default boots the Stock ramdisk: KernelSU has never been seen booting past 'audit: type=1403'.
++set "USE_STOCK=1"
++set "DO_COMPACT=0"
+ set "GPU_MODE=${config.gpuBackend}"
+ set "QEMU_EXTRA=${qemuFlag}"
+ for %%A in (%*) do (
+     if /i "%%~A"=="--stock" set "USE_STOCK=1"
++    if /i "%%~A"=="--ksu" set "USE_STOCK=0"
++    if /i "%%~A"=="--compact" set "DO_COMPACT=1"
+     if /i "%%~A"=="--safe" set "QEMU_EXTRA=-qemu -machine type=virt -accel tcg,thread=single -no-reboot"
+     if /i "%%~A"=="--turbo" set "QEMU_EXTRA=-qemu -machine type=virt -cpu max -accel tcg,thread=multi -no-reboot"
+     if /i "%%~A"=="--angle" set "GPU_MODE=angle_indirect"
+@@ -736,7 +741,7 @@ if not exist "%QEMU_EXE%" (
+ echo ============================================================================
+ echo   Portable Android VM ${displayName} (QEMU ARM64 + %BOOT_TAG%)
+ echo   Host Target: i5-3475S + Intel HD 4000 (0x0162) ^| ${config.vmCores} Cores / ${config.memoryMb} MB ^| GPU: %GPU_MODE% ^| API %API_LEVEL%
+-echo   Options: --stock ^| --safe ^| --turbo ^| --angle ^| --swiftshader
++echo   Options: --ksu ^| --stock ^(default^) ^| --safe ^| --turbo ^| --angle ^| --swiftshader ^| --compact
+ echo ============================================================================
+ echo.
+ 
+@@ -774,8 +779,9 @@ if /i "%GPU_MODE%"=="angle_indirect" (
+     set "PATH=%SWIFT_DIR%;%QT_LIB_DIR%;%LIB64_DIR%;%QEMU_DIR%;%EMU_DIR%;%PATH%"
+ )
+ 
+-:: One-time NTFS transparent compression to save ~4GB disk space on Windows
+-if not exist "%ROM_DIR%\\.ntfs_compacted" (
++:: Opt-in only (--compact): NTFS compression makes every random read of system.img/userdata.img
++:: pay a decompression cost on the same CPU that TCG needs. Undo with: compact /u "rom_data\\*.img"
++if "%DO_COMPACT%"=="1" if not exist "%ROM_DIR%\\.ntfs_compacted" (
+     echo [STORAGE] Running first-boot NTFS compression on system.img and userdata.img...
+     if exist "%ROM_DIR%\\system.img" compact /c "%ROM_DIR%\\system.img" >nul 2>&1
+     if exist "%ROM_DIR%\\userdata.img" compact /c "%ROM_DIR%\\userdata.img" >nul 2>&1
+@@ -869,7 +875,7 @@ Generated by **PixelOS VM Studio**. Push this repository bundle to GitHub — **
+ - **Default GSI URL**: \`${config.gsiUrl}\`
+ - **GKI Kernel Policy**: \`${config.gkiPreference}\` · **KernelSU Release**: \`${config.ksuReleaseTag}\` · **Emulator Track**: \`${config.emulatorTrack}\`
+ - **Hardware Profile**: Intel i5-3475S (${config.vmCores} cores, ${config.memoryMb} MB RAM) + Intel HD 4000 (\`0x0162\`) · \`-machine type=${config.machineType}\` · \`-accel tcg,thread=${config.tcgMultiThread ? 'multi' : 'single'}\` · \`${config.cpuMax ? '-cpu max' : 'stock cortex-a57/ranchu'}\` · \`-gpu ${config.gpuBackend}\`
+-- **Runtime Switches**: \`Start_PixelOS17.bat --stock | --safe | --turbo | --angle | --swiftshader\` + Launcher 180s \`audit: type=1403\` stall diagnostics & KSU-preserving Virt OOM auto-fallback
++- **Runtime Switches**: \`Start_PixelOS17.bat [--ksu | --stock | --safe | --turbo | --angle | --swiftshader | --compact]\` (Stock is the default) + Launcher CPU-aware \`audit: type=1403\` stall detection with automatic Stock-vs-KernelSU A/B retry & Virt OOM auto-fallback
+ `;
+ }
+ 
+@@ -902,9 +908,19 @@ export function getAllGeneratedFiles(config: PipelineConfig): GeneratedFileItem[
+       language: 'python',
+       executable: false,
+       stage: 'Desktop GUI · CustomTkinter + windnd',
+-      description: 'Zero-install Windows launcher with Win32 Job Object guard, Emulator 37 Virt defaults (3c/2560MB), 180s audit-1403 kmsg/logcat streaming, SwiftShader/DX11 ANGLE DLL switcher, and KSU-preserving OOM fallback.',
++      description: 'Zero-install Windows launcher with Win32 Job Object guard, Emulator 37 Virt defaults (3c/2560MB), CPU-aware audit-1403 stall detection with automatic Stock-vs-KernelSU A/B retry, SwiftShader/DX11 ANGLE DLL switcher, and OOM fallback.',
+       content: pixelosLauncherPy,
+     },
++    {
++      id: 'launcher-test-py',
++      path: 'launcher/test_launcher.py',
++      label: 'test_launcher.py',
++      language: 'python',
++      executable: false,
++      stage: 'Desktop GUI · Headless tests',
++      description: 'Asserts stall classification and the _vm_worker A/B fallback flow without GUI or emulator; run by build-launcher.yml before PyInstaller.',
++      content: launcherTestPy,
++    },
+     {
+       id: 'launcher-requirements',
+       path: 'launcher/requirements.txt',
+@@ -922,7 +938,7 @@ export function getAllGeneratedFiles(config: PipelineConfig): GeneratedFileItem[
+       language: 'batch',
+       executable: false,
+       stage: 'Stage 4 · Self-Healing Startup Script',
+-      description: 'Supports --stock/--safe/--turbo/--angle/--swiftshader flags, non-shadowing GPU DLL switching, NTFS compact /c, and post-boot su -c id verification.',
++      description: 'Boots Stock by default; supports --ksu/--stock/--safe/--turbo/--angle/--swiftshader/--compact flags, non-shadowing GPU DLL switching, and post-boot su -c id verification.',
+       content: generateStartBatch(config),
+     },
+     {

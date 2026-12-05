@@ -1,0 +1,994 @@
+[19:14:49] PixelOS 17 Portable Studio đã sẵn sàng. Tối ưu ổn định cho i5-3475S + Intel HD 4000 (0x0162).
+[19:15:11] Đã chuyển hồ sơ QEMU sang: Ranchu An Toàn (Khuyên dùng - WiFi + Âm thanh)
+[19:15:14] [PRIMARY] Khởi chạy qemu-system-aarch64-headless.exe (API 37, 4 nhân, 3072 MB, ramdisk=ramdisk_ksu.img, machine=ranchu, cpu=cortex-a57, tcg=single, gpu=swiftshader_indirect, profile=ranchu_safe, selinux=permissive)
+[19:15:14] [QEMU] DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps = on
+[19:15:14] [QEMU] DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps2 = on
+[19:15:14] [QEMU] DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps2 (guest) = on
+[19:15:14] [QEMU] DEBUG   | emuglConfig_init: gpu_mode_requested: swiftshader, no_window: 1
+[19:15:14] [QEMU] DEBUG   | Crash dump message: 'emuglConfig_init: gpu_mode_requested: swiftshader, no_window: 1'
+[19:15:14] [QEMU] INFO         | emuglConfig_init: vulkan_mode_selected:swiftshader gles_mode_selected:swiftshader
+[19:15:14] [QEMU] DEBUG   | emuglConfig_init: GPU emulation enabled using Vulkan:'swiftshader' GLES:'swiftshader' modes
+[19:15:14] [QEMU] DEBUG   | Crash dump message: 'emuglConfig_init: GPU emulation enabled using Vulkan:'swiftshader' GLES:'swiftshader' modes'
+[19:15:15] [QEMU] ERROR        | Setting read-only feature 'GLAsyncSwap' to '0'
+[19:15:15] [QEMU] INFO         |   androidboot.boot_devices=a003600.virtio_mmio
+[19:15:15] [QEMU] INFO         |   androidboot.dalvik.vm.heapsize=576m
+[19:15:15] [QEMU] INFO         |   androidboot.debug.hwui.renderer=skiagl
+[19:15:15] [QEMU] INFO         |   androidboot.debug.sf.nobootanimation=1
+[19:15:15] [QEMU] INFO         |   androidboot.hardware=ranchu
+[19:15:15] [QEMU] INFO         |   androidboot.hardware.gltransport=pipe
+[19:15:15] [QEMU] INFO         |   androidboot.logcat=*:V
+[19:15:15] [QEMU] INFO         |   androidboot.opengles.version=196608
+[19:15:15] [QEMU] INFO         |   androidboot.qemu=1
+[19:15:15] [QEMU] INFO         |   androidboot.qemu.adb.pubkey=QAAAANn4Y/GX+OaCau1sM33HdSmQVddHrxUFjyYY1z9DbMr3MdNhsntUetRXO3plgOhM8ioxkRcjxwOpRMxedDtO98sKqGP1ZyyGtNuTlrWtlSxvxs1FuUKvky3dSBuY0xsfBcl
+[19:15:15] [QEMU] INFO         |   androidboot.qemu.avd_name=PixelOS17
+[19:15:15] [QEMU] INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+[19:15:15] [QEMU] INFO         |   androidboot.qemu.camera_protocol_ver=1
+[19:15:15] [QEMU] INFO         |   androidboot.qemu.cpuvulkan.version=4210688
+[19:15:15] [QEMU] INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+[19:15:15] [QEMU] INFO         |   androidboot.qemu.gltransport.name=pipe
+[19:15:15] [QEMU] INFO         |   androidboot.qemu.hwcodec.avcdec=2
+[19:15:15] [QEMU] INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+[19:15:15] [QEMU] INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+[19:15:15] [QEMU] INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+[19:15:15] [QEMU] INFO         |   androidboot.qemu.skin=1080x2400
+[19:15:15] [QEMU] INFO         |   androidboot.qemu.virtiowifi=1
+[19:15:15] [QEMU] INFO         |   androidboot.qemu.vsync=60
+[19:15:15] [QEMU] INFO         |   androidboot.selinux=permissive
+[19:15:15] [QEMU] INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+[19:15:15] [QEMU] INFO         |   androidboot.veritymode=enforcing
+[19:15:15] [QEMU] INFO         | Android bootconfig:
+[19:15:15] [QEMU] INFO         |   androidboot.boot_devices="a003600.virtio_mmio"
+[19:15:15] [QEMU] INFO         |   androidboot.dalvik.vm.heapsize="576m"
+[19:15:15] [QEMU] INFO         |   androidboot.debug.hwui.renderer="skiagl"
+[19:15:15] [QEMU] INFO         |   androidboot.debug.sf.nobootanimation="1"
+[19:15:15] [QEMU] INFO         |   androidboot.hardware="ranchu"
+[19:15:15] [QEMU] INFO         |   androidboot.hardware.gltransport="pipe"
+[19:15:15] [QEMU] INFO         |   androidboot.logcat="*:V"
+[19:15:15] [QEMU] INFO         |   androidboot.opengles.version="196608"
+[19:15:15] [QEMU] INFO         |   androidboot.qemu="1"
+[19:15:15] [QEMU] INFO         |   androidboot.qemu.adb.pubkey="QAAAANn4Y/GX+OaCau1sM33HdSmQVddHrxUFjyYY1z9DbMr3MdNhsntUetRXO3plgOhM8ioxkRcjxwOpRMxedDtO98sKqGP1ZyyGtNuTlrWtlSxvxs1FuUKvky3dSBuY0xsfBc
+[19:15:15] [QEMU] INFO         |   androidboot.qemu.avd_name="PixelOS17"
+[19:15:15] [QEMU] INFO         |   androidboot.qemu.camera_hq_edge_processing="0"
+[19:15:15] [QEMU] INFO         |   androidboot.qemu.camera_protocol_ver="1"
+[19:15:15] [QEMU] INFO         |   androidboot.qemu.cpuvulkan.version="4210688"
+[19:15:15] [QEMU] INFO         |   androidboot.qemu.gltransport.drawFlushInterval="800"
+[19:15:15] [QEMU] INFO         |   androidboot.qemu.gltransport.name="pipe"
+[19:15:15] [QEMU] INFO         |   androidboot.qemu.hwcodec.avcdec="2"
+[19:15:15] [QEMU] INFO         |   androidboot.qemu.hwcodec.hevcdec="2"
+[19:15:15] [QEMU] INFO         |   androidboot.qemu.hwcodec.vpxdec="2"
+[19:15:15] [QEMU] INFO         |   androidboot.qemu.settings.system.screen_off_timeout="2147483647"
+[19:15:15] [QEMU] INFO         |   androidboot.qemu.skin="1080x2400"
+[19:15:15] [QEMU] INFO         |   androidboot.qemu.virtiowifi="1"
+[19:15:15] [QEMU] INFO         |   androidboot.qemu.vsync="60"
+[19:15:15] [QEMU] INFO         |   androidboot.selinux="permissive"
+[19:15:15] [QEMU] INFO         |   androidboot.serialno="EMULATOR37X3X10X0"
+[19:15:15] [QEMU] INFO         |   androidboot.veritymode="enforcing"
+[19:15:15] [QEMU] INFO         | 	 argv[83] = "8250.nr_uarts=1 no_timer_check console=ttyAMA0,38400 keep_bootcon earlyprintk=ttyAMA0 ndns=2 loop.max_part=7 ramoops.mem_address=0xff018000 ramoops.mem
+[19:15:15] [QEMU] INFO         | Concatenated QEMU options: "D:\Downloads ve\PixelOS17_Portable\emulator\qemu\windows-x86_64\qemu-system-aarch64-headless.exe" -dns-server 8.8.8.8,1.1.1.1 -mem-path "
+[19:15:15] [QEMU] DEBUG   | android_hw_fingerprint_init: fingerprint qemud listen service initialized
+[19:15:16] [WATCHDOG] Cảnh báo: Emulator đã dừng đột ngột (code=0).
+[19:15:17] [AUTO-FALLBACK] Phát hiện lỗi/treo (QEMU lỗi khởi động: D:\Downloads ve\PixelOS17_Portable\emulator\qemu\windows-x86_64\qemu-system-aarch64-headless.exe: PCI bus not available for virtio-snd-pci). Đang dọn dẹp và thử lại tự động ở Chế Độ An Toàn...
+[19:15:17] [AUTO-FALLBACK] Chuyển ramdisk sang Stock (ramdisk_stock.img) + Ranchu Single-Thread để đảm bảo vào Android.
+[19:15:18] [WATCHDOG] Cảnh báo: Emulator đã dừng đột ngột (code=0).
+[19:15:18] [SAFE-FALLBACK] Khởi chạy qemu-system-aarch64-headless.exe (API 37, 4 nhân, 3072 MB, ramdisk=ramdisk_stock.img, machine=ranchu, cpu=cortex-a57, tcg=single, gpu=swiftshader_indirect, profile=ranchu_safe, selinux=permissive)
+[19:15:19] [QEMU] DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps = on
+[19:15:19] [QEMU] DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps2 = on
+[19:15:19] [QEMU] DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps2 (guest) = on
+[19:15:19] [QEMU] DEBUG   | emuglConfig_init: gpu_mode_requested: swiftshader, no_window: 1
+[19:15:19] [QEMU] DEBUG   | Crash dump message: 'emuglConfig_init: gpu_mode_requested: swiftshader, no_window: 1'
+[19:15:19] [QEMU] INFO         | emuglConfig_init: vulkan_mode_selected:swiftshader gles_mode_selected:swiftshader
+[19:15:19] [QEMU] DEBUG   | emuglConfig_init: GPU emulation enabled using Vulkan:'swiftshader' GLES:'swiftshader' modes
+[19:15:19] [QEMU] DEBUG   | Crash dump message: 'emuglConfig_init: GPU emulation enabled using Vulkan:'swiftshader' GLES:'swiftshader' modes'
+[19:15:19] [QEMU] ERROR        | Setting read-only feature 'GLAsyncSwap' to '0'
+[19:15:19] [QEMU] INFO         |   androidboot.boot_devices=a003600.virtio_mmio
+[19:15:19] [QEMU] INFO         |   androidboot.dalvik.vm.heapsize=576m
+[19:15:19] [QEMU] INFO         |   androidboot.debug.hwui.renderer=skiagl
+[19:15:19] [QEMU] INFO         |   androidboot.debug.sf.nobootanimation=1
+[19:15:19] [QEMU] INFO         |   androidboot.hardware=ranchu
+[19:15:19] [QEMU] INFO         |   androidboot.hardware.gltransport=pipe
+[19:15:19] [QEMU] INFO         |   androidboot.logcat=*:V
+[19:15:19] [QEMU] INFO         |   androidboot.opengles.version=196608
+[19:15:19] [QEMU] INFO         |   androidboot.qemu=1
+[19:15:19] [QEMU] INFO         |   androidboot.qemu.adb.pubkey=QAAAANn4Y/GX+OaCau1sM33HdSmQVddHrxUFjyYY1z9DbMr3MdNhsntUetRXO3plgOhM8ioxkRcjxwOpRMxedDtO98sKqGP1ZyyGtNuTlrWtlSxvxs1FuUKvky3dSBuY0xsfBcl
+[19:15:19] [QEMU] INFO         |   androidboot.qemu.avd_name=PixelOS17
+[19:15:19] [QEMU] INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+[19:15:19] [QEMU] INFO         |   androidboot.qemu.camera_protocol_ver=1
+[19:15:19] [QEMU] INFO         |   androidboot.qemu.cpuvulkan.version=4210688
+[19:15:19] [QEMU] INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+[19:15:19] [QEMU] INFO         |   androidboot.qemu.gltransport.name=pipe
+[19:15:19] [QEMU] INFO         |   androidboot.qemu.hwcodec.avcdec=2
+[19:15:19] [QEMU] INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+[19:15:19] [QEMU] INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+[19:15:19] [QEMU] INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+[19:15:19] [QEMU] INFO         |   androidboot.qemu.skin=1080x2400
+[19:15:19] [QEMU] INFO         |   androidboot.qemu.virtiowifi=1
+[19:15:19] [QEMU] INFO         |   androidboot.qemu.vsync=60
+[19:15:19] [QEMU] INFO         |   androidboot.selinux=permissive
+[19:15:19] [QEMU] INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+[19:15:19] [QEMU] INFO         |   androidboot.veritymode=enforcing
+[19:15:19] [QEMU] INFO         | Android bootconfig:
+[19:15:19] [QEMU] INFO         |   androidboot.boot_devices="a003600.virtio_mmio"
+[19:15:19] [QEMU] INFO         |   androidboot.dalvik.vm.heapsize="576m"
+[19:15:19] [QEMU] INFO         |   androidboot.debug.hwui.renderer="skiagl"
+[19:15:19] [QEMU] INFO         |   androidboot.debug.sf.nobootanimation="1"
+[19:15:19] [QEMU] INFO         |   androidboot.hardware="ranchu"
+[19:15:19] [QEMU] INFO         |   androidboot.hardware.gltransport="pipe"
+[19:15:19] [QEMU] INFO         |   androidboot.logcat="*:V"
+[19:15:19] [QEMU] INFO         |   androidboot.opengles.version="196608"
+[19:15:19] [QEMU] INFO         |   androidboot.qemu="1"
+[19:15:19] [QEMU] INFO         |   androidboot.qemu.adb.pubkey="QAAAANn4Y/GX+OaCau1sM33HdSmQVddHrxUFjyYY1z9DbMr3MdNhsntUetRXO3plgOhM8ioxkRcjxwOpRMxedDtO98sKqGP1ZyyGtNuTlrWtlSxvxs1FuUKvky3dSBuY0xsfBc
+[19:15:19] [QEMU] INFO         |   androidboot.qemu.avd_name="PixelOS17"
+[19:15:19] [QEMU] INFO         |   androidboot.qemu.camera_hq_edge_processing="0"
+[19:15:19] [QEMU] INFO         |   androidboot.qemu.camera_protocol_ver="1"
+[19:15:19] [QEMU] INFO         |   androidboot.qemu.cpuvulkan.version="4210688"
+[19:15:19] [QEMU] INFO         |   androidboot.qemu.gltransport.drawFlushInterval="800"
+[19:15:19] [QEMU] INFO         |   androidboot.qemu.gltransport.name="pipe"
+[19:15:19] [QEMU] INFO         |   androidboot.qemu.hwcodec.avcdec="2"
+[19:15:19] [QEMU] INFO         |   androidboot.qemu.hwcodec.hevcdec="2"
+[19:15:19] [QEMU] INFO         |   androidboot.qemu.hwcodec.vpxdec="2"
+[19:15:19] [QEMU] INFO         |   androidboot.qemu.settings.system.screen_off_timeout="2147483647"
+[19:15:19] [QEMU] INFO         |   androidboot.qemu.skin="1080x2400"
+[19:15:19] [QEMU] INFO         |   androidboot.qemu.virtiowifi="1"
+[19:15:19] [QEMU] INFO         |   androidboot.qemu.vsync="60"
+[19:15:19] [QEMU] INFO         |   androidboot.selinux="permissive"
+[19:15:19] [QEMU] INFO         |   androidboot.serialno="EMULATOR37X3X10X0"
+[19:15:19] [QEMU] INFO         |   androidboot.veritymode="enforcing"
+[19:15:19] [QEMU] INFO         | 	 argv[83] = "8250.nr_uarts=1 no_timer_check console=ttyAMA0,38400 keep_bootcon earlyprintk=ttyAMA0 ndns=2 loop.max_part=7 ramoops.mem_address=0xff018000 ramoops.mem
+[19:15:19] [QEMU] INFO         | Concatenated QEMU options: "D:\Downloads ve\PixelOS17_Portable\emulator\qemu\windows-x86_64\qemu-system-aarch64-headless.exe" -dns-server 8.8.8.8,1.1.1.1 -mem-path "
+[19:15:20] [QEMU] DEBUG   | android_hw_fingerprint_init: fingerprint qemud listen service initialized
+[19:15:21] [LỖI VM] QEMU lỗi khởi động: D:\Downloads ve\PixelOS17_Portable\emulator\qemu\windows-x86_64\qemu-system-aarch64-headless.exe: PCI bus not available for virtio-snd-pci
+[19:15:23] Đã chuyển hồ sơ QEMU sang: Virt Tương Thích (PCI Virt + WiFi + Âm thanh)
+[19:15:25] [PRIMARY] Khởi chạy qemu-system-aarch64-headless.exe (API 37, 4 nhân, 3072 MB, ramdisk=ramdisk_ksu.img, machine=virt, cpu=cortex-a57, tcg=single, gpu=swiftshader_indirect, profile=virt_compat, selinux=permissive)
+[19:15:25] [QEMU] DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps = on
+[19:15:25] [QEMU] DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps2 = on
+[19:15:25] [QEMU] DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps2 (guest) = on
+[19:15:25] [QEMU] DEBUG   | emuglConfig_init: gpu_mode_requested: swiftshader, no_window: 1
+[19:15:25] [QEMU] DEBUG   | Crash dump message: 'emuglConfig_init: gpu_mode_requested: swiftshader, no_window: 1'
+[19:15:25] [QEMU] INFO         | emuglConfig_init: vulkan_mode_selected:swiftshader gles_mode_selected:swiftshader
+[19:15:25] [QEMU] DEBUG   | emuglConfig_init: GPU emulation enabled using Vulkan:'swiftshader' GLES:'swiftshader' modes
+[19:15:25] [QEMU] DEBUG   | Crash dump message: 'emuglConfig_init: GPU emulation enabled using Vulkan:'swiftshader' GLES:'swiftshader' modes'
+[19:15:26] [QEMU] ERROR        | Setting read-only feature 'GLAsyncSwap' to '0'
+[19:15:26] [QEMU] INFO         |   androidboot.boot_devices=a003600.virtio_mmio
+[19:15:26] [QEMU] INFO         |   androidboot.dalvik.vm.heapsize=576m
+[19:15:26] [QEMU] INFO         |   androidboot.debug.hwui.renderer=skiagl
+[19:15:26] [QEMU] INFO         |   androidboot.debug.sf.nobootanimation=1
+[19:15:26] [QEMU] INFO         |   androidboot.hardware=ranchu
+[19:15:26] [QEMU] INFO         |   androidboot.hardware.gltransport=pipe
+[19:15:26] [QEMU] INFO         |   androidboot.logcat=*:V
+[19:15:26] [QEMU] INFO         |   androidboot.opengles.version=196608
+[19:15:26] [QEMU] INFO         |   androidboot.qemu=1
+[19:15:26] [QEMU] INFO         |   androidboot.qemu.adb.pubkey=QAAAANn4Y/GX+OaCau1sM33HdSmQVddHrxUFjyYY1z9DbMr3MdNhsntUetRXO3plgOhM8ioxkRcjxwOpRMxedDtO98sKqGP1ZyyGtNuTlrWtlSxvxs1FuUKvky3dSBuY0xsfBcl
+[19:15:26] [QEMU] INFO         |   androidboot.qemu.avd_name=PixelOS17
+[19:15:26] [QEMU] INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+[19:15:26] [QEMU] INFO         |   androidboot.qemu.camera_protocol_ver=1
+[19:15:26] [QEMU] INFO         |   androidboot.qemu.cpuvulkan.version=4210688
+[19:15:26] [QEMU] INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+[19:15:26] [QEMU] INFO         |   androidboot.qemu.gltransport.name=pipe
+[19:15:26] [QEMU] INFO         |   androidboot.qemu.hwcodec.avcdec=2
+[19:15:26] [QEMU] INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+[19:15:26] [QEMU] INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+[19:15:26] [QEMU] INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+[19:15:26] [QEMU] INFO         |   androidboot.qemu.skin=1080x2400
+[19:15:26] [QEMU] INFO         |   androidboot.qemu.virtiowifi=1
+[19:15:26] [QEMU] INFO         |   androidboot.qemu.vsync=60
+[19:15:26] [QEMU] INFO         |   androidboot.selinux=permissive
+[19:15:26] [QEMU] INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+[19:15:26] [QEMU] INFO         |   androidboot.veritymode=enforcing
+[19:15:26] [QEMU] INFO         | Android bootconfig:
+[19:15:26] [QEMU] INFO         |   androidboot.boot_devices="a003600.virtio_mmio"
+[19:15:26] [QEMU] INFO         |   androidboot.dalvik.vm.heapsize="576m"
+[19:15:26] [QEMU] INFO         |   androidboot.debug.hwui.renderer="skiagl"
+[19:15:26] [QEMU] INFO         |   androidboot.debug.sf.nobootanimation="1"
+[19:15:26] [QEMU] INFO         |   androidboot.hardware="ranchu"
+[19:15:26] [QEMU] INFO         |   androidboot.hardware.gltransport="pipe"
+[19:15:26] [QEMU] INFO         |   androidboot.logcat="*:V"
+[19:15:26] [QEMU] INFO         |   androidboot.opengles.version="196608"
+[19:15:26] [QEMU] INFO         |   androidboot.qemu="1"
+[19:15:26] [QEMU] INFO         |   androidboot.qemu.adb.pubkey="QAAAANn4Y/GX+OaCau1sM33HdSmQVddHrxUFjyYY1z9DbMr3MdNhsntUetRXO3plgOhM8ioxkRcjxwOpRMxedDtO98sKqGP1ZyyGtNuTlrWtlSxvxs1FuUKvky3dSBuY0xsfBc
+[19:15:26] [QEMU] INFO         |   androidboot.qemu.avd_name="PixelOS17"
+[19:15:26] [QEMU] INFO         |   androidboot.qemu.camera_hq_edge_processing="0"
+[19:15:26] [QEMU] INFO         |   androidboot.qemu.camera_protocol_ver="1"
+[19:15:26] [QEMU] INFO         |   androidboot.qemu.cpuvulkan.version="4210688"
+[19:15:26] [QEMU] INFO         |   androidboot.qemu.gltransport.drawFlushInterval="800"
+[19:15:26] [QEMU] INFO         |   androidboot.qemu.gltransport.name="pipe"
+[19:15:26] [QEMU] INFO         |   androidboot.qemu.hwcodec.avcdec="2"
+[19:15:26] [QEMU] INFO         |   androidboot.qemu.hwcodec.hevcdec="2"
+[19:15:26] [QEMU] INFO         |   androidboot.qemu.hwcodec.vpxdec="2"
+[19:15:26] [QEMU] INFO         |   androidboot.qemu.settings.system.screen_off_timeout="2147483647"
+[19:15:26] [QEMU] INFO         |   androidboot.qemu.skin="1080x2400"
+[19:15:26] [QEMU] INFO         |   androidboot.qemu.virtiowifi="1"
+[19:15:26] [QEMU] INFO         |   androidboot.qemu.vsync="60"
+[19:15:26] [QEMU] INFO         |   androidboot.selinux="permissive"
+[19:15:26] [QEMU] INFO         |   androidboot.serialno="EMULATOR37X3X10X0"
+[19:15:26] [QEMU] INFO         |   androidboot.veritymode="enforcing"
+[19:15:26] [QEMU] INFO         | 	 argv[83] = "8250.nr_uarts=1 no_timer_check console=ttyAMA0,38400 keep_bootcon earlyprintk=ttyAMA0 ndns=2 loop.max_part=7 ramoops.mem_address=0xff018000 ramoops.mem
+[19:15:26] [QEMU] INFO         | Concatenated QEMU options: "D:\Downloads ve\PixelOS17_Portable\emulator\qemu\windows-x86_64\qemu-system-aarch64-headless.exe" -dns-server 8.8.8.8,1.1.1.1 -mem-path "
+[19:15:27] [QEMU] ** (process:12792): ERROR **: 19:15:27.458: C:/buildbot/src/googleplex-android/emu-37-3-release/external/glib/glib/gmem.c:136: failed to allocate 268435456 bytes
+[19:15:27] [AUTO-FALLBACK] Phát hiện lỗi/treo (Emulator thoát sớm (code=3221226505): wifi_password: None, |         wifi_channel: None, |         wifi_beacon_interval: None, |         wifi_mode: None, |     }, | } | netsim I 12-01 12:15:26.378 netsimd.rs:555 - Netsim Version: 1.0.29+P143620227, OS: windows, Arch: x86_64 | ** (process:12792): ERROR **: 19:15:27.458: C:/buildbot/src/googleplex-android/emu-37-3-release/external/glib/glib/gmem.c:136: failed to allocate 268435456 bytes). Đang dọn dẹp và thử lại tự động ở Chế Độ An Toàn...
+[19:15:27] [AUTO-FALLBACK] Chuyển ramdisk sang Stock (ramdisk_stock.img) + Ranchu Single-Thread để đảm bảo vào Android.
+[19:15:28] [WATCHDOG] Cảnh báo: Emulator đã dừng đột ngột (code=3221226505).
+[19:15:29] [SAFE-FALLBACK] Khởi chạy qemu-system-aarch64-headless.exe (API 37, 4 nhân, 3072 MB, ramdisk=ramdisk_stock.img, machine=ranchu, cpu=cortex-a57, tcg=single, gpu=swiftshader_indirect, profile=ranchu_safe, selinux=permissive)
+[19:15:29] [QEMU] DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps = on
+[19:15:29] [QEMU] DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps2 = on
+[19:15:29] [QEMU] DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps2 (guest) = on
+[19:15:30] [QEMU] DEBUG   | emuglConfig_init: gpu_mode_requested: swiftshader, no_window: 1
+[19:15:30] [QEMU] DEBUG   | Crash dump message: 'emuglConfig_init: gpu_mode_requested: swiftshader, no_window: 1'
+[19:15:30] [QEMU] INFO         | emuglConfig_init: vulkan_mode_selected:swiftshader gles_mode_selected:swiftshader
+[19:15:30] [QEMU] DEBUG   | emuglConfig_init: GPU emulation enabled using Vulkan:'swiftshader' GLES:'swiftshader' modes
+[19:15:30] [QEMU] DEBUG   | Crash dump message: 'emuglConfig_init: GPU emulation enabled using Vulkan:'swiftshader' GLES:'swiftshader' modes'
+[19:15:30] [QEMU] ERROR        | Setting read-only feature 'GLAsyncSwap' to '0'
+[19:15:30] [QEMU] INFO         |   androidboot.boot_devices=a003600.virtio_mmio
+[19:15:30] [QEMU] INFO         |   androidboot.dalvik.vm.heapsize=576m
+[19:15:30] [QEMU] INFO         |   androidboot.debug.hwui.renderer=skiagl
+[19:15:30] [QEMU] INFO         |   androidboot.debug.sf.nobootanimation=1
+[19:15:30] [QEMU] INFO         |   androidboot.hardware=ranchu
+[19:15:30] [QEMU] INFO         |   androidboot.hardware.gltransport=pipe
+[19:15:30] [QEMU] INFO         |   androidboot.logcat=*:V
+[19:15:30] [QEMU] INFO         |   androidboot.opengles.version=196608
+[19:15:30] [QEMU] INFO         |   androidboot.qemu=1
+[19:15:30] [QEMU] INFO         |   androidboot.qemu.adb.pubkey=QAAAANn4Y/GX+OaCau1sM33HdSmQVddHrxUFjyYY1z9DbMr3MdNhsntUetRXO3plgOhM8ioxkRcjxwOpRMxedDtO98sKqGP1ZyyGtNuTlrWtlSxvxs1FuUKvky3dSBuY0xsfBcl
+[19:15:30] [QEMU] INFO         |   androidboot.qemu.avd_name=PixelOS17
+[19:15:30] [QEMU] INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+[19:15:30] [QEMU] INFO         |   androidboot.qemu.camera_protocol_ver=1
+[19:15:30] [QEMU] INFO         |   androidboot.qemu.cpuvulkan.version=4210688
+[19:15:30] [QEMU] INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+[19:15:30] [QEMU] INFO         |   androidboot.qemu.gltransport.name=pipe
+[19:15:30] [QEMU] INFO         |   androidboot.qemu.hwcodec.avcdec=2
+[19:15:30] [QEMU] INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+[19:15:30] [QEMU] INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+[19:15:30] [QEMU] INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+[19:15:30] [QEMU] INFO         |   androidboot.qemu.skin=1080x2400
+[19:15:30] [QEMU] INFO         |   androidboot.qemu.virtiowifi=1
+[19:15:30] [QEMU] INFO         |   androidboot.qemu.vsync=60
+[19:15:30] [QEMU] INFO         |   androidboot.selinux=permissive
+[19:15:30] [QEMU] INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+[19:15:30] [QEMU] INFO         |   androidboot.veritymode=enforcing
+[19:15:30] [QEMU] INFO         | Android bootconfig:
+[19:15:30] [QEMU] INFO         |   androidboot.boot_devices="a003600.virtio_mmio"
+[19:15:30] [QEMU] INFO         |   androidboot.dalvik.vm.heapsize="576m"
+[19:15:30] [QEMU] INFO         |   androidboot.debug.hwui.renderer="skiagl"
+[19:15:30] [QEMU] INFO         |   androidboot.debug.sf.nobootanimation="1"
+[19:15:30] [QEMU] INFO         |   androidboot.hardware="ranchu"
+[19:15:30] [QEMU] INFO         |   androidboot.hardware.gltransport="pipe"
+[19:15:30] [QEMU] INFO         |   androidboot.logcat="*:V"
+[19:15:30] [QEMU] INFO         |   androidboot.opengles.version="196608"
+[19:15:30] [QEMU] INFO         |   androidboot.qemu="1"
+[19:15:30] [QEMU] INFO         |   androidboot.qemu.adb.pubkey="QAAAANn4Y/GX+OaCau1sM33HdSmQVddHrxUFjyYY1z9DbMr3MdNhsntUetRXO3plgOhM8ioxkRcjxwOpRMxedDtO98sKqGP1ZyyGtNuTlrWtlSxvxs1FuUKvky3dSBuY0xsfBc
+[19:15:30] [QEMU] INFO         |   androidboot.qemu.avd_name="PixelOS17"
+[19:15:30] [QEMU] INFO         |   androidboot.qemu.camera_hq_edge_processing="0"
+[19:15:30] [QEMU] INFO         |   androidboot.qemu.camera_protocol_ver="1"
+[19:15:30] [QEMU] INFO         |   androidboot.qemu.cpuvulkan.version="4210688"
+[19:15:30] [QEMU] INFO         |   androidboot.qemu.gltransport.drawFlushInterval="800"
+[19:15:30] [QEMU] INFO         |   androidboot.qemu.gltransport.name="pipe"
+[19:15:30] [QEMU] INFO         |   androidboot.qemu.hwcodec.avcdec="2"
+[19:15:30] [QEMU] INFO         |   androidboot.qemu.hwcodec.hevcdec="2"
+[19:15:30] [QEMU] INFO         |   androidboot.qemu.hwcodec.vpxdec="2"
+[19:15:30] [QEMU] INFO         |   androidboot.qemu.settings.system.screen_off_timeout="2147483647"
+[19:15:30] [QEMU] INFO         |   androidboot.qemu.skin="1080x2400"
+[19:15:30] [QEMU] INFO         |   androidboot.qemu.virtiowifi="1"
+[19:15:30] [QEMU] INFO         |   androidboot.qemu.vsync="60"
+[19:15:30] [QEMU] INFO         |   androidboot.selinux="permissive"
+[19:15:30] [QEMU] INFO         |   androidboot.serialno="EMULATOR37X3X10X0"
+[19:15:30] [QEMU] INFO         |   androidboot.veritymode="enforcing"
+[19:15:30] [QEMU] INFO         | 	 argv[83] = "8250.nr_uarts=1 no_timer_check console=ttyAMA0,38400 keep_bootcon earlyprintk=ttyAMA0 ndns=2 loop.max_part=7 ramoops.mem_address=0xff018000 ramoops.mem
+[19:15:30] [QEMU] INFO         | Concatenated QEMU options: "D:\Downloads ve\PixelOS17_Portable\emulator\qemu\windows-x86_64\qemu-system-aarch64-headless.exe" -dns-server 8.8.8.8,1.1.1.1 -mem-path "
+[19:15:31] [QEMU] DEBUG   | android_hw_fingerprint_init: fingerprint qemud listen service initialized
+[19:15:32] [LỖI VM] QEMU lỗi khởi động: D:\Downloads ve\PixelOS17_Portable\emulator\qemu\windows-x86_64\qemu-system-aarch64-headless.exe: PCI bus not available for virtio-snd-pci
+[19:15:45] Đã chuyển GPU Renderer sang: ANGLE DX11 (Intel HD 4000 Hardware) (angle_indirect)
+[19:15:51] [PRIMARY] Khởi chạy qemu-system-aarch64-headless.exe (API 37, 3 nhân, 3072 MB, ramdisk=ramdisk_ksu.img, machine=virt, cpu=cortex-a57, tcg=single, gpu=angle_indirect, profile=virt_compat, selinux=permissive)
+[19:15:51] [QEMU] DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps = on
+[19:15:51] [QEMU] DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps2 = on
+[19:15:51] [QEMU] DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps2 (guest) = on
+[19:15:51] [QEMU] DEBUG   | emuglConfig_init: gpu_mode_requested: swiftshader, no_window: 1
+[19:15:51] [QEMU] DEBUG   | Crash dump message: 'emuglConfig_init: gpu_mode_requested: swiftshader, no_window: 1'
+[19:15:51] [QEMU] INFO         | emuglConfig_init: vulkan_mode_selected:swiftshader gles_mode_selected:swiftshader
+[19:15:51] [QEMU] DEBUG   | emuglConfig_init: GPU emulation enabled using Vulkan:'swiftshader' GLES:'swiftshader' modes
+[19:15:51] [QEMU] DEBUG   | Crash dump message: 'emuglConfig_init: GPU emulation enabled using Vulkan:'swiftshader' GLES:'swiftshader' modes'
+[19:15:51] [QEMU] VERBOSE | EglOsEglDisplay: client exts: [EGL_EXT_create_context_robustness EGL_ANGLE_d3d_share_handle_client_buffer EGL_ANGLE_d3d_texture_client_buffer EGL_ANGLE_surface_d3d_textur
+[19:15:51] [QEMU] ERROR        | Setting read-only feature 'GLAsyncSwap' to '0'
+[19:15:51] [QEMU] INFO         |   androidboot.boot_devices=a003600.virtio_mmio
+[19:15:51] [QEMU] INFO         |   androidboot.dalvik.vm.heapsize=576m
+[19:15:51] [QEMU] INFO         |   androidboot.debug.hwui.renderer=skiagl
+[19:15:51] [QEMU] INFO         |   androidboot.debug.sf.nobootanimation=1
+[19:15:51] [QEMU] INFO         |   androidboot.hardware=ranchu
+[19:15:51] [QEMU] INFO         |   androidboot.hardware.gltransport=pipe
+[19:15:51] [QEMU] INFO         |   androidboot.logcat=*:V
+[19:15:51] [QEMU] INFO         |   androidboot.opengles.version=196608
+[19:15:51] [QEMU] INFO         |   androidboot.qemu=1
+[19:15:51] [QEMU] INFO         |   androidboot.qemu.adb.pubkey=QAAAANn4Y/GX+OaCau1sM33HdSmQVddHrxUFjyYY1z9DbMr3MdNhsntUetRXO3plgOhM8ioxkRcjxwOpRMxedDtO98sKqGP1ZyyGtNuTlrWtlSxvxs1FuUKvky3dSBuY0xsfBcl
+[19:15:51] [QEMU] INFO         |   androidboot.qemu.avd_name=PixelOS17
+[19:15:51] [QEMU] INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+[19:15:51] [QEMU] INFO         |   androidboot.qemu.camera_protocol_ver=1
+[19:15:51] [QEMU] INFO         |   androidboot.qemu.cpuvulkan.version=4210688
+[19:15:51] [QEMU] INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+[19:15:51] [QEMU] INFO         |   androidboot.qemu.gltransport.name=pipe
+[19:15:51] [QEMU] INFO         |   androidboot.qemu.hwcodec.avcdec=2
+[19:15:51] [QEMU] INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+[19:15:51] [QEMU] INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+[19:15:51] [QEMU] INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+[19:15:51] [QEMU] INFO         |   androidboot.qemu.skin=1080x2400
+[19:15:51] [QEMU] INFO         |   androidboot.qemu.virtiowifi=1
+[19:15:51] [QEMU] INFO         |   androidboot.qemu.vsync=60
+[19:15:51] [QEMU] INFO         |   androidboot.selinux=permissive
+[19:15:51] [QEMU] INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+[19:15:51] [QEMU] INFO         |   androidboot.veritymode=enforcing
+[19:15:51] [QEMU] INFO         | Android bootconfig:
+[19:15:51] [QEMU] INFO         |   androidboot.boot_devices="a003600.virtio_mmio"
+[19:15:51] [QEMU] INFO         |   androidboot.dalvik.vm.heapsize="576m"
+[19:15:51] [QEMU] INFO         |   androidboot.debug.hwui.renderer="skiagl"
+[19:15:51] [QEMU] INFO         |   androidboot.debug.sf.nobootanimation="1"
+[19:15:51] [QEMU] INFO         |   androidboot.hardware="ranchu"
+[19:15:51] [QEMU] INFO         |   androidboot.hardware.gltransport="pipe"
+[19:15:51] [QEMU] INFO         |   androidboot.logcat="*:V"
+[19:15:51] [QEMU] INFO         |   androidboot.opengles.version="196608"
+[19:15:51] [QEMU] INFO         |   androidboot.qemu="1"
+[19:15:52] [QEMU] INFO         |   androidboot.qemu.adb.pubkey="QAAAANn4Y/GX+OaCau1sM33HdSmQVddHrxUFjyYY1z9DbMr3MdNhsntUetRXO3plgOhM8ioxkRcjxwOpRMxedDtO98sKqGP1ZyyGtNuTlrWtlSxvxs1FuUKvky3dSBuY0xsfBc
+[19:15:52] [QEMU] INFO         |   androidboot.qemu.avd_name="PixelOS17"
+[19:15:52] [QEMU] INFO         |   androidboot.qemu.camera_hq_edge_processing="0"
+[19:15:52] [QEMU] INFO         |   androidboot.qemu.camera_protocol_ver="1"
+[19:15:52] [QEMU] INFO         |   androidboot.qemu.cpuvulkan.version="4210688"
+[19:15:52] [QEMU] INFO         |   androidboot.qemu.gltransport.drawFlushInterval="800"
+[19:15:52] [QEMU] INFO         |   androidboot.qemu.gltransport.name="pipe"
+[19:15:52] [QEMU] INFO         |   androidboot.qemu.hwcodec.avcdec="2"
+[19:15:52] [QEMU] INFO         |   androidboot.qemu.hwcodec.hevcdec="2"
+[19:15:52] [QEMU] INFO         |   androidboot.qemu.hwcodec.vpxdec="2"
+[19:15:52] [QEMU] INFO         |   androidboot.qemu.settings.system.screen_off_timeout="2147483647"
+[19:15:52] [QEMU] INFO         |   androidboot.qemu.skin="1080x2400"
+[19:15:52] [QEMU] INFO         |   androidboot.qemu.virtiowifi="1"
+[19:15:52] [QEMU] INFO         |   androidboot.qemu.vsync="60"
+[19:15:52] [QEMU] INFO         |   androidboot.selinux="permissive"
+[19:15:52] [QEMU] INFO         |   androidboot.serialno="EMULATOR37X3X10X0"
+[19:15:52] [QEMU] INFO         |   androidboot.veritymode="enforcing"
+[19:15:52] [QEMU] INFO         | 	 argv[83] = "8250.nr_uarts=1 no_timer_check console=ttyAMA0,38400 keep_bootcon earlyprintk=ttyAMA0 ndns=2 loop.max_part=7 ramoops.mem_address=0xff018000 ramoops.mem
+[19:15:52] [QEMU] INFO         | Concatenated QEMU options: "D:\Downloads ve\PixelOS17_Portable\emulator\qemu\windows-x86_64\qemu-system-aarch64-headless.exe" -dns-server 8.8.8.8,1.1.1.1 -mem-path "
+[19:15:55] [QEMU] [    0.000000][    T0] Load bootconfig: 1706 bytes 65 nodes
+[19:15:55] [QEMU] [    0.000000][    T0] Kernel command line: console=ttynull stack_depot_disable=on cgroup_disable=pressure kasan.stacktrace=off kvm-arm.mode=protected bootconfig 8250.nr_uarts=1 no
+[19:15:55] [QEMU] [    0.000000][    T0] Unknown kernel command line parameters "no_timer_check earlyprintk=ttyAMA0 ndns=2 memmap=0x10000$0xff018000", will be passed to user space.
+[19:15:55] [QEMU] [    0.000000][    T0] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[19:15:55] [QEMU] [    0.000000][    T0] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[19:15:55] [QEMU] [    0.028121][    T0] LSM: initializing lsm=capability,landlock,safesetid,selinux,bpf
+[19:15:55] [QEMU] [    0.036274][    T0] SELinux:  Initializing.
+[19:15:57] [QEMU] [    2.791566][    T1] Freeing unused kernel memory: 4736K
+[19:15:59] [QEMU] [    4.966837][    T1] ksuinit::init[1]: Hello, KernelSU!
+[19:15:59] [QEMU] [    4.985247][    T1] ksuinit::init[1]: Loading kernelsu.ko..
+[19:15:59] [QEMU] [    5.006723][    T1] ksuinit::init[1]: load kernelsu with params ""
+[19:16:03] [QEMU] [    8.609043][    T1] KernelSU: feature: registered handler for selinux_hide (id=4)
+[19:16:03] [QEMU] [    8.662678][    T1] ksuinit::init[1]: init is init.real
+[19:16:03] [QEMU] [    8.821350][    T1] init: init first stage started!
+[19:16:03] [QEMU] [    8.858214][    T1] init: Loading module /lib/modules/virtio_dma_buf.ko with args ''
+[19:16:03] [QEMU] [    8.868623][    T1] init: Loaded kernel module /lib/modules/virtio_dma_buf.ko
+[19:16:03] [QEMU] [    8.870885][    T1] init: Loading module /lib/modules/virtio_mmio.ko with args ''
+[19:16:03] [QEMU] [    8.906448][    T1] init: Loaded kernel module /lib/modules/virtio_mmio.ko
+[19:16:03] [QEMU] [    8.909222][    T1] init: Loading module /lib/modules/virtio-rng.ko with args ''
+[19:16:03] [QEMU] [    8.929445][    T1] init: Loaded kernel module /lib/modules/virtio-rng.ko
+[19:16:03] [QEMU] [    8.931111][    T1] init: Loading module /lib/modules/virtio_blk.ko with args ''
+[19:16:03] [QEMU] [    9.070669][    T1] init: Loaded kernel module /lib/modules/virtio_blk.ko
+[19:16:03] [QEMU] [    9.073248][    T1] init: Loading module /lib/modules/virtio_console.ko with args ''
+[19:16:03] [QEMU] [    9.091886][    T1] init: Loaded kernel module /lib/modules/virtio_console.ko
+[19:16:03] [QEMU] [    9.093764][    T1] init: Loading module /lib/modules/virtio_pci_modern_dev.ko with args ''
+[19:16:03] [QEMU] [    9.109418][    T1] init: Loaded kernel module /lib/modules/virtio_pci_modern_dev.ko
+[19:16:03] [QEMU] [    9.111293][    T1] init: Loading module /lib/modules/virtio_pci_legacy_dev.ko with args ''
+[19:16:03] [QEMU] [    9.125011][    T1] init: Loaded kernel module /lib/modules/virtio_pci_legacy_dev.ko
+[19:16:03] [QEMU] [    9.126290][    T1] init: Loading module /lib/modules/virtio_pci.ko with args ''
+[19:16:03] [QEMU] [    9.220235][    T1] init: Loaded kernel module /lib/modules/virtio_pci.ko
+[19:16:03] [QEMU] [    9.221720][    T1] init: Loading module /lib/modules/vmw_vsock_virtio_transport.ko with args ''
+[19:16:03] [QEMU] [    9.237315][    T1] init: Loaded kernel module /lib/modules/vmw_vsock_virtio_transport.ko
+[19:16:03] [QEMU] [    9.239882][    T1] init: Loaded 9 modules from /lib/modules
+[19:16:03] [QEMU] [    9.242724][    T1] init: Loaded 9 kernel modules took 415 ms
+[19:16:03] [QEMU] [    9.255483][    T1] init: [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+[19:16:03] [QEMU] [    9.306498][    T1] init: Failed to read vbmeta partitions.
+[19:16:04] [QEMU] [    9.686602][    T1] init: [libfs_mgr] superblock s_max_mnt_count:65535,/dev/block/platform/a003c00.virtio_mmio/by-name/metadata
+[19:16:04] [QEMU] [    9.688986][    T1] init: [libfs_mgr] Filesystem on /dev/block/platform/a003c00.virtio_mmio/by-name/metadata was not cleanly shutdown; state flags: 0x1, incompat feature flags: 
+[19:16:04] [QEMU] [    9.727636][    T1] init: [libfs_mgr] check_fs(): mount(/dev/block/platform/a003c00.virtio_mmio/by-name/metadata,/metadata,ext4)=0: Success
+[19:16:04] [QEMU] [    9.750577][    T1] init: [libfs_mgr] umount_retry(): unmount(/metadata) succeeded
+[19:16:04] [QEMU] [    9.754375][    T1] init: [libfs_mgr] Not running /system/bin/e2fsck on /dev/block/vdd1 (executable not in system image)
+[19:16:04] [QEMU] [    9.762762][    T1] init: [libfs_mgr] fsck on /metadata took 72ms
+[19:16:04] [QEMU] [    9.781267][    T1] init: [libfs_mgr] __mount(source=/dev/block/platform/a003c00.virtio_mmio/by-name/metadata,target=/metadata,type=ext4)=0: Success
+[19:16:04] [QEMU] [    9.789801][    T1] init: Failed to copy /avb into /metadata/gsi/dsu/avb/: No such file or directory
+[19:16:04] [QEMU] [    9.854160][    T1] init: [libfs_mgr] Created logical partition system on device /dev/block/dm-0
+[19:16:04] [QEMU] [    9.865656][    T1] init: [libfs_mgr] Created logical partition vendor on device /dev/block/dm-1
+[19:16:04] [QEMU] [    9.876855][    T1] init: [libfs_mgr] Created logical partition system_dlkm on device /dev/block/dm-2
+[19:16:04] [QEMU] [    9.880236][    T1] init: DSU not detected, proceeding with normal boot
+[19:16:04] [QEMU] [    9.897891][    T1] init: [libfs_mgr] __mount(source=/dev/block/dm-0,target=/system,type=erofs)=-1: Invalid argument
+[19:16:04] [QEMU] [    9.901849][    T1] init: [libfs_mgr] superblock s_max_mnt_count:65535,/dev/block/dm-0
+[19:16:04] [QEMU] [    9.925158][    T1] init: [libfs_mgr] __mount(source=/dev/block/dm-0,target=/system,type=ext4)=0: Success
+[19:16:04] [QEMU] [    9.938435][    T1] init: Switching root to '/system'
+[19:16:04] [QEMU] [    9.989324][    T1] init: [libfs_mgr] __mount(source=/dev/block/dm-1,target=/vendor,type=erofs)=-1: Invalid argument
+[19:16:04] [QEMU] [    9.994444][    T1] init: [libfs_mgr] superblock s_max_mnt_count:65535,/dev/block/dm-1
+[19:16:04] [QEMU] [   10.012335][    T1] init: [libfs_mgr] __mount(source=/dev/block/dm-1,target=/vendor,type=ext4)=0: Success
+[19:16:04] [QEMU] [   10.037605][    T1] init: [libfs_mgr] __mount(source=/dev/block/dm-2,target=/system_dlkm,type=erofs)=0: Success
+[19:16:04] [QEMU] [   10.157750][    T1] init: Skipped setting INIT_AVB_VERSION (not in recovery mode)
+[19:16:05] [QEMU] [   11.374788][    T1] init: [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+[19:16:05] [QEMU] [   11.429292][    T1] init: DM_DEV_STATUS failed for system_ext: No such device or address
+[19:16:05] [QEMU] [   11.430223][    T1] init: Could not update logical partition
+[19:16:05] [QEMU] [   11.437707][    T1] init: DM_DEV_STATUS failed for system_ext: No such device or address
+[19:16:05] [QEMU] [   11.438570][    T1] init: Could not update logical partition
+[19:16:05] [QEMU] [   11.446351][    T1] init: DM_DEV_STATUS failed for product: No such device or address
+[19:16:05] [QEMU] [   11.447147][    T1] init: Could not update logical partition
+[19:16:05] [QEMU] [   11.453908][    T1] init: DM_DEV_STATUS failed for product: No such device or address
+[19:16:05] [QEMU] [   11.454754][    T1] init: Could not update logical partition
+[19:16:05] [QEMU] [   11.456782][    T1] init: Opening SELinux policy
+[19:16:06] [QEMU] [   11.554636][    T1] init: Loading SELinux policy
+[19:16:06] [QEMU] [   11.740629][    T1] SELinux:  policy capability network_peer_controls=1
+[19:16:06] [QEMU] [   11.741188][    T1] SELinux:  policy capability open_perms=1
+[19:16:06] [QEMU] [   11.741537][    T1] SELinux:  policy capability extended_socket_class=1
+[19:16:06] [QEMU] [   11.742010][    T1] SELinux:  policy capability always_check_network=0
+[19:16:06] [QEMU] [   11.742458][    T1] SELinux:  policy capability cgroup_seclabel=0
+[19:16:06] [QEMU] [   11.743782][    T1] SELinux:  policy capability nnp_nosuid_transition=1
+[19:16:06] [QEMU] [   11.744378][    T1] SELinux:  policy capability genfs_seclabel_symlinks=0
+[19:16:06] [QEMU] [   11.744751][    T1] SELinux:  policy capability ioctl_skip_cloexec=0
+[19:16:06] [QEMU] [   11.745108][    T1] SELinux:  policy capability userspace_initial_context=0
+[19:16:06] [QEMU] [   11.745509][    T1] SELinux: policy capability memfd_class=1
+[19:16:06] [QEMU] [   11.745839][    T1] SELinux: policy capability genfs_seclabel_wildcard=0
+[19:16:06] [QEMU] [   11.746330][    T1] SELinux:  unknown policy capability 9
+[19:16:06] [QEMU] [   11.746639][    T1] SELinux:  unknown policy capability 12
+[19:16:06] [QEMU] [   11.815480][   T42] audit: type=1403 audit(1796127366.096:2): auid=4294967295 ses=4294967295 lsm=selinux res=1
+[19:16:13] [BOOT] Đang chờ ADB (20s/360s)... | [   11.815480][   T42] audit: type=1403 audit(1796127366.096:2): auid=4294967295 ses=4294967295 lsm=selinux res=1
+[19:16:34] [BOOT] Đang chờ ADB (40s/360s)... | [   11.815480][   T42] audit: type=1403 audit(1796127366.096:2): auid=4294967295 ses=4294967295 lsm=selinux res=1
+[19:16:37] [AUTO-FALLBACK] Phát hiện lỗi/treo (STALL_AFTER_1403: QEMU bị treo >30s sau 'audit: type=1403' (init second_stage không khởi chạy; thường do -accel tcg,thread=multi hoặc hook KernelSU).). Đang dọn dẹp và thử lại tự động ở Chế Độ An Toàn...
+[19:16:37] [AUTO-FALLBACK] Chuyển ramdisk sang Stock (ramdisk_stock.img) + Ranchu Single-Thread để đảm bảo vào Android.
+[19:16:38] [SAFE-FALLBACK] Khởi chạy qemu-system-aarch64-headless.exe (API 37, 3 nhân, 3072 MB, ramdisk=ramdisk_stock.img, machine=ranchu, cpu=cortex-a57, tcg=single, gpu=angle_indirect, profile=ranchu_safe, selinux=permissive)
+[19:16:39] [QEMU] DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps = on
+[19:16:39] [QEMU] DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps2 = on
+[19:16:39] [QEMU] DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps2 (guest) = on
+[19:16:39] [QEMU] DEBUG   | emuglConfig_init: gpu_mode_requested: swiftshader, no_window: 1
+[19:16:39] [QEMU] DEBUG   | Crash dump message: 'emuglConfig_init: gpu_mode_requested: swiftshader, no_window: 1'
+[19:16:39] [QEMU] INFO         | emuglConfig_init: vulkan_mode_selected:swiftshader gles_mode_selected:swiftshader
+[19:16:39] [QEMU] DEBUG   | emuglConfig_init: GPU emulation enabled using Vulkan:'swiftshader' GLES:'swiftshader' modes
+[19:16:39] [QEMU] DEBUG   | Crash dump message: 'emuglConfig_init: GPU emulation enabled using Vulkan:'swiftshader' GLES:'swiftshader' modes'
+[19:16:39] [QEMU] VERBOSE | EglOsEglDisplay: client exts: [EGL_EXT_create_context_robustness EGL_ANGLE_d3d_share_handle_client_buffer EGL_ANGLE_d3d_texture_client_buffer EGL_ANGLE_surface_d3d_textur
+[19:16:39] [QEMU] ERROR        | Setting read-only feature 'GLAsyncSwap' to '0'
+[19:16:39] [QEMU] INFO         |   androidboot.boot_devices=a003600.virtio_mmio
+[19:16:39] [QEMU] INFO         |   androidboot.dalvik.vm.heapsize=576m
+[19:16:39] [QEMU] INFO         |   androidboot.debug.hwui.renderer=skiagl
+[19:16:39] [QEMU] INFO         |   androidboot.debug.sf.nobootanimation=1
+[19:16:39] [QEMU] INFO         |   androidboot.hardware=ranchu
+[19:16:39] [QEMU] INFO         |   androidboot.hardware.gltransport=pipe
+[19:16:39] [QEMU] INFO         |   androidboot.logcat=*:V
+[19:16:39] [QEMU] INFO         |   androidboot.opengles.version=196608
+[19:16:39] [QEMU] INFO         |   androidboot.qemu=1
+[19:16:39] [QEMU] INFO         |   androidboot.qemu.adb.pubkey=QAAAANn4Y/GX+OaCau1sM33HdSmQVddHrxUFjyYY1z9DbMr3MdNhsntUetRXO3plgOhM8ioxkRcjxwOpRMxedDtO98sKqGP1ZyyGtNuTlrWtlSxvxs1FuUKvky3dSBuY0xsfBcl
+[19:16:39] [QEMU] INFO         |   androidboot.qemu.avd_name=PixelOS17
+[19:16:39] [QEMU] INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+[19:16:39] [QEMU] INFO         |   androidboot.qemu.camera_protocol_ver=1
+[19:16:39] [QEMU] INFO         |   androidboot.qemu.cpuvulkan.version=4210688
+[19:16:39] [QEMU] INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+[19:16:39] [QEMU] INFO         |   androidboot.qemu.gltransport.name=pipe
+[19:16:39] [QEMU] INFO         |   androidboot.qemu.hwcodec.avcdec=2
+[19:16:39] [QEMU] INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+[19:16:39] [QEMU] INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+[19:16:39] [QEMU] INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+[19:16:39] [QEMU] INFO         |   androidboot.qemu.skin=1080x2400
+[19:16:39] [QEMU] INFO         |   androidboot.qemu.virtiowifi=1
+[19:16:39] [QEMU] INFO         |   androidboot.qemu.vsync=60
+[19:16:39] [QEMU] INFO         |   androidboot.selinux=permissive
+[19:16:39] [QEMU] INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+[19:16:39] [QEMU] INFO         |   androidboot.veritymode=enforcing
+[19:16:39] [QEMU] INFO         | Android bootconfig:
+[19:16:39] [QEMU] INFO         |   androidboot.boot_devices="a003600.virtio_mmio"
+[19:16:39] [QEMU] INFO         |   androidboot.dalvik.vm.heapsize="576m"
+[19:16:39] [QEMU] INFO         |   androidboot.debug.hwui.renderer="skiagl"
+[19:16:39] [QEMU] INFO         |   androidboot.debug.sf.nobootanimation="1"
+[19:16:39] [QEMU] INFO         |   androidboot.hardware="ranchu"
+[19:16:39] [QEMU] INFO         |   androidboot.hardware.gltransport="pipe"
+[19:16:39] [QEMU] INFO         |   androidboot.logcat="*:V"
+[19:16:39] [QEMU] INFO         |   androidboot.opengles.version="196608"
+[19:16:39] [QEMU] INFO         |   androidboot.qemu="1"
+[19:16:39] [QEMU] INFO         |   androidboot.qemu.adb.pubkey="QAAAANn4Y/GX+OaCau1sM33HdSmQVddHrxUFjyYY1z9DbMr3MdNhsntUetRXO3plgOhM8ioxkRcjxwOpRMxedDtO98sKqGP1ZyyGtNuTlrWtlSxvxs1FuUKvky3dSBuY0xsfBc
+[19:16:39] [QEMU] INFO         |   androidboot.qemu.avd_name="PixelOS17"
+[19:16:39] [QEMU] INFO         |   androidboot.qemu.camera_hq_edge_processing="0"
+[19:16:39] [QEMU] INFO         |   androidboot.qemu.camera_protocol_ver="1"
+[19:16:39] [QEMU] INFO         |   androidboot.qemu.cpuvulkan.version="4210688"
+[19:16:39] [QEMU] INFO         |   androidboot.qemu.gltransport.drawFlushInterval="800"
+[19:16:39] [QEMU] INFO         |   androidboot.qemu.gltransport.name="pipe"
+[19:16:39] [QEMU] INFO         |   androidboot.qemu.hwcodec.avcdec="2"
+[19:16:39] [QEMU] INFO         |   androidboot.qemu.hwcodec.hevcdec="2"
+[19:16:39] [QEMU] INFO         |   androidboot.qemu.hwcodec.vpxdec="2"
+[19:16:39] [QEMU] INFO         |   androidboot.qemu.settings.system.screen_off_timeout="2147483647"
+[19:16:39] [QEMU] INFO         |   androidboot.qemu.skin="1080x2400"
+[19:16:39] [QEMU] INFO         |   androidboot.qemu.virtiowifi="1"
+[19:16:39] [QEMU] INFO         |   androidboot.qemu.vsync="60"
+[19:16:39] [QEMU] INFO         |   androidboot.selinux="permissive"
+[19:16:39] [QEMU] INFO         |   androidboot.serialno="EMULATOR37X3X10X0"
+[19:16:39] [QEMU] INFO         |   androidboot.veritymode="enforcing"
+[19:16:39] [QEMU] INFO         | 	 argv[83] = "8250.nr_uarts=1 no_timer_check console=ttyAMA0,38400 keep_bootcon earlyprintk=ttyAMA0 ndns=2 loop.max_part=7 ramoops.mem_address=0xff018000 ramoops.mem
+[19:16:39] [QEMU] INFO         | Concatenated QEMU options: "D:\Downloads ve\PixelOS17_Portable\emulator\qemu\windows-x86_64\qemu-system-aarch64-headless.exe" -dns-server 8.8.8.8,1.1.1.1 -mem-path "
+[19:16:40] [QEMU] DEBUG   | android_hw_fingerprint_init: fingerprint qemud listen service initialized
+[19:16:40] [WATCHDOG] Cảnh báo: Emulator đã dừng đột ngột (code=0).
+[19:16:41] [LỖI VM] QEMU lỗi khởi động: D:\Downloads ve\PixelOS17_Portable\emulator\qemu\windows-x86_64\qemu-system-aarch64-headless.exe: PCI bus not available for virtio-snd-pci
+[19:16:47] Đã chuyển hồ sơ QEMU sang: Ranchu Không PCI (Legacy -no-audio)
+[19:16:48] Đã chuyển GPU Renderer sang: SwiftShader CPU (Mặc định ổn định) (swiftshader_indirect)
+[19:16:55] Đã chuyển chế độ boot sang: Boot Thường (Stock / No-KSU)
+[19:16:56] [PRIMARY] Khởi chạy qemu-system-aarch64-headless.exe (API 37, 3 nhân, 3072 MB, ramdisk=ramdisk_stock.img, machine=ranchu, cpu=cortex-a57, tcg=single, gpu=swiftshader_indirect, profile=ranchu_no_audio, selinux=permissive)
+[19:16:56] [QEMU] DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps = on
+[19:16:56] [QEMU] DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps2 = on
+[19:16:56] [QEMU] DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps2 (guest) = on
+[19:16:57] [QEMU] DEBUG   | emuglConfig_init: gpu_mode_requested: swiftshader, no_window: 1
+[19:16:57] [QEMU] DEBUG   | Crash dump message: 'emuglConfig_init: gpu_mode_requested: swiftshader, no_window: 1'
+[19:16:57] [QEMU] INFO         | emuglConfig_init: vulkan_mode_selected:swiftshader gles_mode_selected:swiftshader
+[19:16:57] [QEMU] DEBUG   | emuglConfig_init: GPU emulation enabled using Vulkan:'swiftshader' GLES:'swiftshader' modes
+[19:16:57] [QEMU] DEBUG   | Crash dump message: 'emuglConfig_init: GPU emulation enabled using Vulkan:'swiftshader' GLES:'swiftshader' modes'
+[19:16:57] [QEMU] DEBUG   | Adding boot property: 'qemu.cmdline' = 'androidboot.logcat=*:V androidboot.consolepipe=qemu_pipe,pipe:logcat'
+[19:16:57] [QEMU] ERROR        | Setting read-only feature 'GLAsyncSwap' to '0'
+[19:16:57] [QEMU] INFO         |   androidboot.boot_devices=a003600.virtio_mmio
+[19:16:57] [QEMU] INFO         |   androidboot.dalvik.vm.heapsize=576m
+[19:16:57] [QEMU] INFO         |   androidboot.debug.hwui.renderer=skiagl
+[19:16:57] [QEMU] INFO         |   androidboot.debug.sf.nobootanimation=1
+[19:16:57] [QEMU] INFO         |   androidboot.hardware=ranchu
+[19:16:57] [QEMU] INFO         |   androidboot.hardware.gltransport=pipe
+[19:16:57] [QEMU] INFO         |   androidboot.logcat=*:V
+[19:16:57] [QEMU] INFO         |   androidboot.opengles.version=196608
+[19:16:57] [QEMU] INFO         |   androidboot.qemu=1
+[19:16:57] [QEMU] INFO         |   androidboot.qemu.adb.pubkey=QAAAANn4Y/GX+OaCau1sM33HdSmQVddHrxUFjyYY1z9DbMr3MdNhsntUetRXO3plgOhM8ioxkRcjxwOpRMxedDtO98sKqGP1ZyyGtNuTlrWtlSxvxs1FuUKvky3dSBuY0xsfBcl
+[19:16:57] [QEMU] INFO         |   androidboot.qemu.avd_name=PixelOS17
+[19:16:57] [QEMU] INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+[19:16:57] [QEMU] INFO         |   androidboot.qemu.camera_protocol_ver=1
+[19:16:57] [QEMU] INFO         |   androidboot.qemu.cpuvulkan.version=4210688
+[19:16:57] [QEMU] INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+[19:16:57] [QEMU] INFO         |   androidboot.qemu.gltransport.name=pipe
+[19:16:57] [QEMU] INFO         |   androidboot.qemu.hwcodec.avcdec=2
+[19:16:57] [QEMU] INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+[19:16:57] [QEMU] INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+[19:16:57] [QEMU] INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+[19:16:57] [QEMU] INFO         |   androidboot.qemu.skin=720x1600
+[19:16:57] [QEMU] INFO         |   androidboot.qemu.vsync=60
+[19:16:57] [QEMU] INFO         |   androidboot.selinux=permissive
+[19:16:57] [QEMU] INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+[19:16:57] [QEMU] INFO         |   androidboot.veritymode=enforcing
+[19:16:57] [QEMU] INFO         | Android bootconfig:
+[19:16:57] [QEMU] INFO         |   androidboot.boot_devices="a003600.virtio_mmio"
+[19:16:57] [QEMU] INFO         |   androidboot.dalvik.vm.heapsize="576m"
+[19:16:57] [QEMU] INFO         |   androidboot.debug.hwui.renderer="skiagl"
+[19:16:57] [QEMU] INFO         |   androidboot.debug.sf.nobootanimation="1"
+[19:16:57] [QEMU] INFO         |   androidboot.hardware="ranchu"
+[19:16:57] [QEMU] INFO         |   androidboot.hardware.gltransport="pipe"
+[19:16:57] [QEMU] INFO         |   androidboot.logcat="*:V"
+[19:16:57] [QEMU] INFO         |   androidboot.opengles.version="196608"
+[19:16:57] [QEMU] INFO         |   androidboot.qemu="1"
+[19:16:57] [QEMU] INFO         |   androidboot.qemu.adb.pubkey="QAAAANn4Y/GX+OaCau1sM33HdSmQVddHrxUFjyYY1z9DbMr3MdNhsntUetRXO3plgOhM8ioxkRcjxwOpRMxedDtO98sKqGP1ZyyGtNuTlrWtlSxvxs1FuUKvky3dSBuY0xsfBc
+[19:16:57] [QEMU] INFO         |   androidboot.qemu.avd_name="PixelOS17"
+[19:16:57] [QEMU] INFO         |   androidboot.qemu.camera_hq_edge_processing="0"
+[19:16:57] [QEMU] INFO         |   androidboot.qemu.camera_protocol_ver="1"
+[19:16:57] [QEMU] INFO         |   androidboot.qemu.cpuvulkan.version="4210688"
+[19:16:57] [QEMU] INFO         |   androidboot.qemu.gltransport.drawFlushInterval="800"
+[19:16:57] [QEMU] INFO         |   androidboot.qemu.gltransport.name="pipe"
+[19:16:57] [QEMU] INFO         |   androidboot.qemu.hwcodec.avcdec="2"
+[19:16:57] [QEMU] INFO         |   androidboot.qemu.hwcodec.hevcdec="2"
+[19:16:57] [QEMU] INFO         |   androidboot.qemu.hwcodec.vpxdec="2"
+[19:16:57] [QEMU] INFO         |   androidboot.qemu.settings.system.screen_off_timeout="2147483647"
+[19:16:57] [QEMU] INFO         |   androidboot.qemu.skin="720x1600"
+[19:16:57] [QEMU] INFO         |   androidboot.qemu.vsync="60"
+[19:16:57] [QEMU] INFO         |   androidboot.selinux="permissive"
+[19:16:57] [QEMU] INFO         |   androidboot.serialno="EMULATOR37X3X10X0"
+[19:16:57] [QEMU] INFO         |   androidboot.veritymode="enforcing"
+[19:16:57] [QEMU] INFO         | 	 argv[70] = "8250.nr_uarts=1 no_timer_check console=ttyAMA0,38400 keep_bootcon earlyprintk=ttyAMA0 ndns=2 loop.max_part=7 ramoops.mem_address=0xff018000 ramoops.mem
+[19:16:57] [QEMU] INFO         | Concatenated QEMU options: "D:\Downloads ve\PixelOS17_Portable\emulator\qemu\windows-x86_64\qemu-system-aarch64-headless.exe" -dns-server 8.8.8.8,1.1.1.1 -no-audio -
+[19:16:58] [QEMU] DEBUG   | android_hw_fingerprint_init: fingerprint qemud listen service initialized
+[19:16:58] [WATCHDOG] Cảnh báo: Emulator đã dừng đột ngột (code=0).
+[19:16:59] [AUTO-FALLBACK] Phát hiện lỗi/treo (QEMU lỗi khởi động: D:\Downloads ve\PixelOS17_Portable\emulator\qemu\windows-x86_64\qemu-system-aarch64-headless.exe: PCI bus not available for hda). Đang dọn dẹp và thử lại tự động ở Chế Độ An Toàn...
+[19:17:00] [WATCHDOG] Cảnh báo: Emulator đã dừng đột ngột (code=0).
+[19:17:01] [SAFE-FALLBACK] Khởi chạy qemu-system-aarch64-headless.exe (API 37, 3 nhân, 3072 MB, ramdisk=ramdisk_stock.img, machine=ranchu, cpu=cortex-a57, tcg=single, gpu=swiftshader_indirect, profile=ranchu_safe, selinux=permissive)
+[19:17:01] [QEMU] DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps = on
+[19:17:01] [QEMU] DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps2 = on
+[19:17:01] [QEMU] DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps2 (guest) = on
+[19:17:01] [QEMU] DEBUG   | emuglConfig_init: gpu_mode_requested: swiftshader, no_window: 1
+[19:17:01] [QEMU] DEBUG   | Crash dump message: 'emuglConfig_init: gpu_mode_requested: swiftshader, no_window: 1'
+[19:17:01] [QEMU] INFO         | emuglConfig_init: vulkan_mode_selected:swiftshader gles_mode_selected:swiftshader
+[19:17:01] [QEMU] DEBUG   | emuglConfig_init: GPU emulation enabled using Vulkan:'swiftshader' GLES:'swiftshader' modes
+[19:17:01] [QEMU] DEBUG   | Crash dump message: 'emuglConfig_init: GPU emulation enabled using Vulkan:'swiftshader' GLES:'swiftshader' modes'
+[19:17:01] [QEMU] ERROR        | Setting read-only feature 'GLAsyncSwap' to '0'
+[19:17:01] [QEMU] INFO         |   androidboot.boot_devices=a003600.virtio_mmio
+[19:17:01] [QEMU] INFO         |   androidboot.dalvik.vm.heapsize=576m
+[19:17:01] [QEMU] INFO         |   androidboot.debug.hwui.renderer=skiagl
+[19:17:01] [QEMU] INFO         |   androidboot.debug.sf.nobootanimation=1
+[19:17:01] [QEMU] INFO         |   androidboot.hardware=ranchu
+[19:17:01] [QEMU] INFO         |   androidboot.hardware.gltransport=pipe
+[19:17:01] [QEMU] INFO         |   androidboot.logcat=*:V
+[19:17:01] [QEMU] INFO         |   androidboot.opengles.version=196608
+[19:17:01] [QEMU] INFO         |   androidboot.qemu=1
+[19:17:02] [QEMU] INFO         |   androidboot.qemu.adb.pubkey=QAAAANn4Y/GX+OaCau1sM33HdSmQVddHrxUFjyYY1z9DbMr3MdNhsntUetRXO3plgOhM8ioxkRcjxwOpRMxedDtO98sKqGP1ZyyGtNuTlrWtlSxvxs1FuUKvky3dSBuY0xsfBcl
+[19:17:02] [QEMU] INFO         |   androidboot.qemu.avd_name=PixelOS17
+[19:17:02] [QEMU] INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+[19:17:02] [QEMU] INFO         |   androidboot.qemu.camera_protocol_ver=1
+[19:17:02] [QEMU] INFO         |   androidboot.qemu.cpuvulkan.version=4210688
+[19:17:02] [QEMU] INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+[19:17:02] [QEMU] INFO         |   androidboot.qemu.gltransport.name=pipe
+[19:17:02] [QEMU] INFO         |   androidboot.qemu.hwcodec.avcdec=2
+[19:17:02] [QEMU] INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+[19:17:02] [QEMU] INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+[19:17:02] [QEMU] INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+[19:17:02] [QEMU] INFO         |   androidboot.qemu.skin=720x1600
+[19:17:02] [QEMU] INFO         |   androidboot.qemu.virtiowifi=1
+[19:17:02] [QEMU] INFO         |   androidboot.qemu.vsync=60
+[19:17:02] [QEMU] INFO         |   androidboot.selinux=permissive
+[19:17:02] [QEMU] INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+[19:17:02] [QEMU] INFO         |   androidboot.veritymode=enforcing
+[19:17:02] [QEMU] INFO         | Android bootconfig:
+[19:17:02] [QEMU] INFO         |   androidboot.boot_devices="a003600.virtio_mmio"
+[19:17:02] [QEMU] INFO         |   androidboot.dalvik.vm.heapsize="576m"
+[19:17:02] [QEMU] INFO         |   androidboot.debug.hwui.renderer="skiagl"
+[19:17:02] [QEMU] INFO         |   androidboot.debug.sf.nobootanimation="1"
+[19:17:02] [QEMU] INFO         |   androidboot.hardware="ranchu"
+[19:17:02] [QEMU] INFO         |   androidboot.hardware.gltransport="pipe"
+[19:17:02] [QEMU] INFO         |   androidboot.logcat="*:V"
+[19:17:02] [QEMU] INFO         |   androidboot.opengles.version="196608"
+[19:17:02] [QEMU] INFO         |   androidboot.qemu="1"
+[19:17:02] [QEMU] INFO         |   androidboot.qemu.adb.pubkey="QAAAANn4Y/GX+OaCau1sM33HdSmQVddHrxUFjyYY1z9DbMr3MdNhsntUetRXO3plgOhM8ioxkRcjxwOpRMxedDtO98sKqGP1ZyyGtNuTlrWtlSxvxs1FuUKvky3dSBuY0xsfBc
+[19:17:02] [QEMU] INFO         |   androidboot.qemu.avd_name="PixelOS17"
+[19:17:02] [QEMU] INFO         |   androidboot.qemu.camera_hq_edge_processing="0"
+[19:17:02] [QEMU] INFO         |   androidboot.qemu.camera_protocol_ver="1"
+[19:17:02] [QEMU] INFO         |   androidboot.qemu.cpuvulkan.version="4210688"
+[19:17:02] [QEMU] INFO         |   androidboot.qemu.gltransport.drawFlushInterval="800"
+[19:17:02] [QEMU] INFO         |   androidboot.qemu.gltransport.name="pipe"
+[19:17:02] [QEMU] INFO         |   androidboot.qemu.hwcodec.avcdec="2"
+[19:17:02] [QEMU] INFO         |   androidboot.qemu.hwcodec.hevcdec="2"
+[19:17:02] [QEMU] INFO         |   androidboot.qemu.hwcodec.vpxdec="2"
+[19:17:02] [QEMU] INFO         |   androidboot.qemu.settings.system.screen_off_timeout="2147483647"
+[19:17:02] [QEMU] INFO         |   androidboot.qemu.skin="720x1600"
+[19:17:02] [QEMU] INFO         |   androidboot.qemu.virtiowifi="1"
+[19:17:02] [QEMU] INFO         |   androidboot.qemu.vsync="60"
+[19:17:02] [QEMU] INFO         |   androidboot.selinux="permissive"
+[19:17:02] [QEMU] INFO         |   androidboot.serialno="EMULATOR37X3X10X0"
+[19:17:02] [QEMU] INFO         |   androidboot.veritymode="enforcing"
+[19:17:02] [QEMU] INFO         | 	 argv[83] = "8250.nr_uarts=1 no_timer_check console=ttyAMA0,38400 keep_bootcon earlyprintk=ttyAMA0 ndns=2 loop.max_part=7 ramoops.mem_address=0xff018000 ramoops.mem
+[19:17:02] [QEMU] INFO         | Concatenated QEMU options: "D:\Downloads ve\PixelOS17_Portable\emulator\qemu\windows-x86_64\qemu-system-aarch64-headless.exe" -dns-server 8.8.8.8,1.1.1.1 -mem-path "
+[19:17:02] [QEMU] DEBUG   | android_hw_fingerprint_init: fingerprint qemud listen service initialized
+[19:17:02] Đã chuyển chế độ boot sang: Boot với KernelSU (Rooted)
+[19:17:03] [LỖI VM] QEMU lỗi khởi động: D:\Downloads ve\PixelOS17_Portable\emulator\qemu\windows-x86_64\qemu-system-aarch64-headless.exe: PCI bus not available for virtio-snd-pci
+[19:17:05] [PRIMARY] Khởi chạy qemu-system-aarch64-headless.exe (API 37, 3 nhân, 3072 MB, ramdisk=ramdisk_ksu.img, machine=ranchu, cpu=cortex-a57, tcg=single, gpu=swiftshader_indirect, profile=ranchu_no_audio, selinux=permissive)
+[19:17:05] [QEMU] DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps = on
+[19:17:05] [QEMU] DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps2 = on
+[19:17:05] [QEMU] DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps2 (guest) = on
+[19:17:05] [QEMU] DEBUG   | emuglConfig_init: gpu_mode_requested: swiftshader, no_window: 1
+[19:17:05] [QEMU] DEBUG   | Crash dump message: 'emuglConfig_init: gpu_mode_requested: swiftshader, no_window: 1'
+[19:17:05] [QEMU] INFO         | emuglConfig_init: vulkan_mode_selected:swiftshader gles_mode_selected:swiftshader
+[19:17:05] [QEMU] DEBUG   | emuglConfig_init: GPU emulation enabled using Vulkan:'swiftshader' GLES:'swiftshader' modes
+[19:17:05] [QEMU] DEBUG   | Crash dump message: 'emuglConfig_init: GPU emulation enabled using Vulkan:'swiftshader' GLES:'swiftshader' modes'
+[19:17:05] [QEMU] DEBUG   | Adding boot property: 'qemu.cmdline' = 'androidboot.logcat=*:V androidboot.consolepipe=qemu_pipe,pipe:logcat'
+[19:17:05] [QEMU] ERROR        | Setting read-only feature 'GLAsyncSwap' to '0'
+[19:17:05] [QEMU] INFO         |   androidboot.boot_devices=a003600.virtio_mmio
+[19:17:05] [QEMU] INFO         |   androidboot.dalvik.vm.heapsize=576m
+[19:17:05] [QEMU] INFO         |   androidboot.debug.hwui.renderer=skiagl
+[19:17:05] [QEMU] INFO         |   androidboot.debug.sf.nobootanimation=1
+[19:17:05] [QEMU] INFO         |   androidboot.hardware=ranchu
+[19:17:05] [QEMU] INFO         |   androidboot.hardware.gltransport=pipe
+[19:17:05] [QEMU] INFO         |   androidboot.logcat=*:V
+[19:17:05] [QEMU] INFO         |   androidboot.opengles.version=196608
+[19:17:05] [QEMU] INFO         |   androidboot.qemu=1
+[19:17:05] [QEMU] INFO         |   androidboot.qemu.adb.pubkey=QAAAANn4Y/GX+OaCau1sM33HdSmQVddHrxUFjyYY1z9DbMr3MdNhsntUetRXO3plgOhM8ioxkRcjxwOpRMxedDtO98sKqGP1ZyyGtNuTlrWtlSxvxs1FuUKvky3dSBuY0xsfBcl
+[19:17:05] [QEMU] INFO         |   androidboot.qemu.avd_name=PixelOS17
+[19:17:05] [QEMU] INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+[19:17:05] [QEMU] INFO         |   androidboot.qemu.camera_protocol_ver=1
+[19:17:05] [QEMU] INFO         |   androidboot.qemu.cpuvulkan.version=4210688
+[19:17:05] [QEMU] INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+[19:17:05] [QEMU] INFO         |   androidboot.qemu.gltransport.name=pipe
+[19:17:05] [QEMU] INFO         |   androidboot.qemu.hwcodec.avcdec=2
+[19:17:05] [QEMU] INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+[19:17:05] [QEMU] INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+[19:17:05] [QEMU] INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+[19:17:05] [QEMU] INFO         |   androidboot.qemu.skin=720x1600
+[19:17:05] [QEMU] INFO         |   androidboot.qemu.vsync=60
+[19:17:05] [QEMU] INFO         |   androidboot.selinux=permissive
+[19:17:05] [QEMU] INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+[19:17:05] [QEMU] INFO         |   androidboot.veritymode=enforcing
+[19:17:05] [QEMU] INFO         | Android bootconfig:
+[19:17:05] [QEMU] INFO         |   androidboot.boot_devices="a003600.virtio_mmio"
+[19:17:05] [QEMU] INFO         |   androidboot.dalvik.vm.heapsize="576m"
+[19:17:05] [QEMU] INFO         |   androidboot.debug.hwui.renderer="skiagl"
+[19:17:05] [QEMU] INFO         |   androidboot.debug.sf.nobootanimation="1"
+[19:17:05] [QEMU] INFO         |   androidboot.hardware="ranchu"
+[19:17:05] [QEMU] INFO         |   androidboot.hardware.gltransport="pipe"
+[19:17:05] [QEMU] INFO         |   androidboot.logcat="*:V"
+[19:17:05] [QEMU] INFO         |   androidboot.opengles.version="196608"
+[19:17:05] [QEMU] INFO         |   androidboot.qemu="1"
+[19:17:05] [QEMU] INFO         |   androidboot.qemu.adb.pubkey="QAAAANn4Y/GX+OaCau1sM33HdSmQVddHrxUFjyYY1z9DbMr3MdNhsntUetRXO3plgOhM8ioxkRcjxwOpRMxedDtO98sKqGP1ZyyGtNuTlrWtlSxvxs1FuUKvky3dSBuY0xsfBc
+[19:17:05] [QEMU] INFO         |   androidboot.qemu.avd_name="PixelOS17"
+[19:17:05] [QEMU] INFO         |   androidboot.qemu.camera_hq_edge_processing="0"
+[19:17:05] [QEMU] INFO         |   androidboot.qemu.camera_protocol_ver="1"
+[19:17:05] [QEMU] INFO         |   androidboot.qemu.cpuvulkan.version="4210688"
+[19:17:05] [QEMU] INFO         |   androidboot.qemu.gltransport.drawFlushInterval="800"
+[19:17:05] [QEMU] INFO         |   androidboot.qemu.gltransport.name="pipe"
+[19:17:05] [QEMU] INFO         |   androidboot.qemu.hwcodec.avcdec="2"
+[19:17:05] [QEMU] INFO         |   androidboot.qemu.hwcodec.hevcdec="2"
+[19:17:05] [QEMU] INFO         |   androidboot.qemu.hwcodec.vpxdec="2"
+[19:17:05] [QEMU] INFO         |   androidboot.qemu.settings.system.screen_off_timeout="2147483647"
+[19:17:05] [QEMU] INFO         |   androidboot.qemu.skin="720x1600"
+[19:17:05] [QEMU] INFO         |   androidboot.qemu.vsync="60"
+[19:17:05] [QEMU] INFO         |   androidboot.selinux="permissive"
+[19:17:06] [QEMU] INFO         |   androidboot.serialno="EMULATOR37X3X10X0"
+[19:17:06] [QEMU] INFO         |   androidboot.veritymode="enforcing"
+[19:17:06] [QEMU] INFO         | 	 argv[70] = "8250.nr_uarts=1 no_timer_check console=ttyAMA0,38400 keep_bootcon earlyprintk=ttyAMA0 ndns=2 loop.max_part=7 ramoops.mem_address=0xff018000 ramoops.mem
+[19:17:06] [QEMU] INFO         | Concatenated QEMU options: "D:\Downloads ve\PixelOS17_Portable\emulator\qemu\windows-x86_64\qemu-system-aarch64-headless.exe" -dns-server 8.8.8.8,1.1.1.1 -no-audio -
+[19:17:06] [QEMU] DEBUG   | android_hw_fingerprint_init: fingerprint qemud listen service initialized
+[19:17:07] [WATCHDOG] Cảnh báo: Emulator đã dừng đột ngột (code=0).
+[19:17:08] [AUTO-FALLBACK] Phát hiện lỗi/treo (QEMU lỗi khởi động: D:\Downloads ve\PixelOS17_Portable\emulator\qemu\windows-x86_64\qemu-system-aarch64-headless.exe: PCI bus not available for hda). Đang dọn dẹp và thử lại tự động ở Chế Độ An Toàn...
+[19:17:08] [AUTO-FALLBACK] Chuyển ramdisk sang Stock (ramdisk_stock.img) + Ranchu Single-Thread để đảm bảo vào Android.
+[19:17:09] [WATCHDOG] Cảnh báo: Emulator đã dừng đột ngột (code=0).
+[19:17:09] [SAFE-FALLBACK] Khởi chạy qemu-system-aarch64-headless.exe (API 37, 3 nhân, 3072 MB, ramdisk=ramdisk_stock.img, machine=ranchu, cpu=cortex-a57, tcg=single, gpu=swiftshader_indirect, profile=ranchu_safe, selinux=permissive)
+[19:17:10] [QEMU] DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps = on
+[19:17:10] [QEMU] DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps2 = on
+[19:17:10] [QEMU] DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps2 (guest) = on
+[19:17:10] [QEMU] DEBUG   | emuglConfig_init: gpu_mode_requested: swiftshader, no_window: 1
+[19:17:10] [QEMU] DEBUG   | Crash dump message: 'emuglConfig_init: gpu_mode_requested: swiftshader, no_window: 1'
+[19:17:10] [QEMU] INFO         | emuglConfig_init: vulkan_mode_selected:swiftshader gles_mode_selected:swiftshader
+[19:17:10] [QEMU] DEBUG   | emuglConfig_init: GPU emulation enabled using Vulkan:'swiftshader' GLES:'swiftshader' modes
+[19:17:10] [QEMU] DEBUG   | Crash dump message: 'emuglConfig_init: GPU emulation enabled using Vulkan:'swiftshader' GLES:'swiftshader' modes'
+[19:17:10] [QEMU] ERROR        | Setting read-only feature 'GLAsyncSwap' to '0'
+[19:17:10] [QEMU] INFO         |   androidboot.boot_devices=a003600.virtio_mmio
+[19:17:10] [QEMU] INFO         |   androidboot.dalvik.vm.heapsize=576m
+[19:17:10] [QEMU] INFO         |   androidboot.debug.hwui.renderer=skiagl
+[19:17:10] [QEMU] INFO         |   androidboot.debug.sf.nobootanimation=1
+[19:17:10] [QEMU] INFO         |   androidboot.hardware=ranchu
+[19:17:10] [QEMU] INFO         |   androidboot.hardware.gltransport=pipe
+[19:17:10] [QEMU] INFO         |   androidboot.logcat=*:V
+[19:17:10] [QEMU] INFO         |   androidboot.opengles.version=196608
+[19:17:10] [QEMU] INFO         |   androidboot.qemu=1
+[19:17:10] [QEMU] INFO         |   androidboot.qemu.adb.pubkey=QAAAANn4Y/GX+OaCau1sM33HdSmQVddHrxUFjyYY1z9DbMr3MdNhsntUetRXO3plgOhM8ioxkRcjxwOpRMxedDtO98sKqGP1ZyyGtNuTlrWtlSxvxs1FuUKvky3dSBuY0xsfBcl
+[19:17:10] [QEMU] INFO         |   androidboot.qemu.avd_name=PixelOS17
+[19:17:10] [QEMU] INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+[19:17:10] [QEMU] INFO         |   androidboot.qemu.camera_protocol_ver=1
+[19:17:10] [QEMU] INFO         |   androidboot.qemu.cpuvulkan.version=4210688
+[19:17:10] [QEMU] INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+[19:17:10] [QEMU] INFO         |   androidboot.qemu.gltransport.name=pipe
+[19:17:10] [QEMU] INFO         |   androidboot.qemu.hwcodec.avcdec=2
+[19:17:10] [QEMU] INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+[19:17:10] [QEMU] INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+[19:17:10] [QEMU] INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+[19:17:10] [QEMU] INFO         |   androidboot.qemu.skin=720x1600
+[19:17:10] [QEMU] INFO         |   androidboot.qemu.virtiowifi=1
+[19:17:10] [QEMU] INFO         |   androidboot.qemu.vsync=60
+[19:17:10] [QEMU] INFO         |   androidboot.selinux=permissive
+[19:17:10] [QEMU] INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+[19:17:10] [QEMU] INFO         |   androidboot.veritymode=enforcing
+[19:17:10] [QEMU] INFO         | Android bootconfig:
+[19:17:10] [QEMU] INFO         |   androidboot.boot_devices="a003600.virtio_mmio"
+[19:17:10] [QEMU] INFO         |   androidboot.dalvik.vm.heapsize="576m"
+[19:17:10] [QEMU] INFO         |   androidboot.debug.hwui.renderer="skiagl"
+[19:17:10] [QEMU] INFO         |   androidboot.debug.sf.nobootanimation="1"
+[19:17:10] [QEMU] INFO         |   androidboot.hardware="ranchu"
+[19:17:10] [QEMU] INFO         |   androidboot.hardware.gltransport="pipe"
+[19:17:10] [QEMU] INFO         |   androidboot.logcat="*:V"
+[19:17:10] [QEMU] INFO         |   androidboot.opengles.version="196608"
+[19:17:10] [QEMU] INFO         |   androidboot.qemu="1"
+[19:17:10] [QEMU] INFO         |   androidboot.qemu.adb.pubkey="QAAAANn4Y/GX+OaCau1sM33HdSmQVddHrxUFjyYY1z9DbMr3MdNhsntUetRXO3plgOhM8ioxkRcjxwOpRMxedDtO98sKqGP1ZyyGtNuTlrWtlSxvxs1FuUKvky3dSBuY0xsfBc
+[19:17:10] [QEMU] INFO         |   androidboot.qemu.avd_name="PixelOS17"
+[19:17:10] [QEMU] INFO         |   androidboot.qemu.camera_hq_edge_processing="0"
+[19:17:10] [QEMU] INFO         |   androidboot.qemu.camera_protocol_ver="1"
+[19:17:10] [QEMU] INFO         |   androidboot.qemu.cpuvulkan.version="4210688"
+[19:17:10] [QEMU] INFO         |   androidboot.qemu.gltransport.drawFlushInterval="800"
+[19:17:10] [QEMU] INFO         |   androidboot.qemu.gltransport.name="pipe"
+[19:17:10] [QEMU] INFO         |   androidboot.qemu.hwcodec.avcdec="2"
+[19:17:10] [QEMU] INFO         |   androidboot.qemu.hwcodec.hevcdec="2"
+[19:17:10] [QEMU] INFO         |   androidboot.qemu.hwcodec.vpxdec="2"
+[19:17:10] [QEMU] INFO         |   androidboot.qemu.settings.system.screen_off_timeout="2147483647"
+[19:17:10] [QEMU] INFO         |   androidboot.qemu.skin="720x1600"
+[19:17:10] [QEMU] INFO         |   androidboot.qemu.virtiowifi="1"
+[19:17:10] [QEMU] INFO         |   androidboot.qemu.vsync="60"
+[19:17:10] [QEMU] INFO         |   androidboot.selinux="permissive"
+[19:17:10] [QEMU] INFO         |   androidboot.serialno="EMULATOR37X3X10X0"
+[19:17:10] [QEMU] INFO         |   androidboot.veritymode="enforcing"
+[19:17:10] [QEMU] INFO         | 	 argv[83] = "8250.nr_uarts=1 no_timer_check console=ttyAMA0,38400 keep_bootcon earlyprintk=ttyAMA0 ndns=2 loop.max_part=7 ramoops.mem_address=0xff018000 ramoops.mem
+[19:17:10] [QEMU] INFO         | Concatenated QEMU options: "D:\Downloads ve\PixelOS17_Portable\emulator\qemu\windows-x86_64\qemu-system-aarch64-headless.exe" -dns-server 8.8.8.8,1.1.1.1 -mem-path "
+[19:17:11] [QEMU] DEBUG   | android_hw_fingerprint_init: fingerprint qemud listen service initialized
+[19:17:12] [LỖI VM] QEMU lỗi khởi động: D:\Downloads ve\PixelOS17_Portable\emulator\qemu\windows-x86_64\qemu-system-aarch64-headless.exe: PCI bus not available for virtio-snd-pci
+[19:17:17] Đã chuyển hồ sơ QEMU sang: Virt Tương Thích (PCI Virt + WiFi + Âm thanh)
+[19:17:19] [PRIMARY] Khởi chạy qemu-system-aarch64-headless.exe (API 37, 3 nhân, 3072 MB, ramdisk=ramdisk_ksu.img, machine=virt, cpu=cortex-a57, tcg=single, gpu=swiftshader_indirect, profile=virt_compat, selinux=permissive)
+[19:17:19] [QEMU] DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps = on
+[19:17:19] [QEMU] DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps2 = on
+[19:17:19] [QEMU] DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps2 (guest) = on
+[19:17:19] [QEMU] DEBUG   | emuglConfig_init: gpu_mode_requested: swiftshader, no_window: 1
+[19:17:19] [QEMU] DEBUG   | Crash dump message: 'emuglConfig_init: gpu_mode_requested: swiftshader, no_window: 1'
+[19:17:19] [QEMU] INFO         | emuglConfig_init: vulkan_mode_selected:swiftshader gles_mode_selected:swiftshader
+[19:17:19] [QEMU] DEBUG   | emuglConfig_init: GPU emulation enabled using Vulkan:'swiftshader' GLES:'swiftshader' modes
+[19:17:19] [QEMU] DEBUG   | Crash dump message: 'emuglConfig_init: GPU emulation enabled using Vulkan:'swiftshader' GLES:'swiftshader' modes'
+[19:17:19] [QEMU] ERROR        | Setting read-only feature 'GLAsyncSwap' to '0'
+[19:17:19] [QEMU] INFO         |   androidboot.boot_devices=a003600.virtio_mmio
+[19:17:19] [QEMU] INFO         |   androidboot.dalvik.vm.heapsize=576m
+[19:17:19] [QEMU] INFO         |   androidboot.debug.hwui.renderer=skiagl
+[19:17:19] [QEMU] INFO         |   androidboot.debug.sf.nobootanimation=1
+[19:17:19] [QEMU] INFO         |   androidboot.hardware=ranchu
+[19:17:19] [QEMU] INFO         |   androidboot.hardware.gltransport=pipe
+[19:17:19] [QEMU] INFO         |   androidboot.logcat=*:V
+[19:17:19] [QEMU] INFO         |   androidboot.opengles.version=196608
+[19:17:19] [QEMU] INFO         |   androidboot.qemu=1
+[19:17:20] [QEMU] INFO         |   androidboot.qemu.adb.pubkey=QAAAANn4Y/GX+OaCau1sM33HdSmQVddHrxUFjyYY1z9DbMr3MdNhsntUetRXO3plgOhM8ioxkRcjxwOpRMxedDtO98sKqGP1ZyyGtNuTlrWtlSxvxs1FuUKvky3dSBuY0xsfBcl
+[19:17:20] [QEMU] INFO         |   androidboot.qemu.avd_name=PixelOS17
+[19:17:20] [QEMU] INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+[19:17:20] [QEMU] INFO         |   androidboot.qemu.camera_protocol_ver=1
+[19:17:20] [QEMU] INFO         |   androidboot.qemu.cpuvulkan.version=4210688
+[19:17:20] [QEMU] INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+[19:17:20] [QEMU] INFO         |   androidboot.qemu.gltransport.name=pipe
+[19:17:20] [QEMU] INFO         |   androidboot.qemu.hwcodec.avcdec=2
+[19:17:20] [QEMU] INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+[19:17:20] [QEMU] INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+[19:17:20] [QEMU] INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+[19:17:20] [QEMU] INFO         |   androidboot.qemu.skin=720x1600
+[19:17:20] [QEMU] INFO         |   androidboot.qemu.virtiowifi=1
+[19:17:20] [QEMU] INFO         |   androidboot.qemu.vsync=60
+[19:17:20] [QEMU] INFO         |   androidboot.selinux=permissive
+[19:17:20] [QEMU] INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+[19:17:20] [QEMU] INFO         |   androidboot.veritymode=enforcing
+[19:17:20] [QEMU] INFO         | Android bootconfig:
+[19:17:20] [QEMU] INFO         |   androidboot.boot_devices="a003600.virtio_mmio"
+[19:17:20] [QEMU] INFO         |   androidboot.dalvik.vm.heapsize="576m"
+[19:17:20] [QEMU] INFO         |   androidboot.debug.hwui.renderer="skiagl"
+[19:17:20] [QEMU] INFO         |   androidboot.debug.sf.nobootanimation="1"
+[19:17:20] [QEMU] INFO         |   androidboot.hardware="ranchu"
+[19:17:20] [QEMU] INFO         |   androidboot.hardware.gltransport="pipe"
+[19:17:20] [QEMU] INFO         |   androidboot.logcat="*:V"
+[19:17:20] [QEMU] INFO         |   androidboot.opengles.version="196608"
+[19:17:20] [QEMU] INFO         |   androidboot.qemu="1"
+[19:17:20] [QEMU] INFO         |   androidboot.qemu.adb.pubkey="QAAAANn4Y/GX+OaCau1sM33HdSmQVddHrxUFjyYY1z9DbMr3MdNhsntUetRXO3plgOhM8ioxkRcjxwOpRMxedDtO98sKqGP1ZyyGtNuTlrWtlSxvxs1FuUKvky3dSBuY0xsfBc
+[19:17:20] [QEMU] INFO         |   androidboot.qemu.avd_name="PixelOS17"
+[19:17:20] [QEMU] INFO         |   androidboot.qemu.camera_hq_edge_processing="0"
+[19:17:20] [QEMU] INFO         |   androidboot.qemu.camera_protocol_ver="1"
+[19:17:20] [QEMU] INFO         |   androidboot.qemu.cpuvulkan.version="4210688"
+[19:17:20] [QEMU] INFO         |   androidboot.qemu.gltransport.drawFlushInterval="800"
+[19:17:20] [QEMU] INFO         |   androidboot.qemu.gltransport.name="pipe"
+[19:17:20] [QEMU] INFO         |   androidboot.qemu.hwcodec.avcdec="2"
+[19:17:20] [QEMU] INFO         |   androidboot.qemu.hwcodec.hevcdec="2"
+[19:17:20] [QEMU] INFO         |   androidboot.qemu.hwcodec.vpxdec="2"
+[19:17:20] [QEMU] INFO         |   androidboot.qemu.settings.system.screen_off_timeout="2147483647"
+[19:17:20] [QEMU] INFO         |   androidboot.qemu.skin="720x1600"
+[19:17:20] [QEMU] INFO         |   androidboot.qemu.virtiowifi="1"
+[19:17:20] [QEMU] INFO         |   androidboot.qemu.vsync="60"
+[19:17:20] [QEMU] INFO         |   androidboot.selinux="permissive"
+[19:17:20] [QEMU] INFO         |   androidboot.serialno="EMULATOR37X3X10X0"
+[19:17:20] [QEMU] INFO         |   androidboot.veritymode="enforcing"
+[19:17:20] [QEMU] INFO         | 	 argv[83] = "8250.nr_uarts=1 no_timer_check console=ttyAMA0,38400 keep_bootcon earlyprintk=ttyAMA0 ndns=2 loop.max_part=7 ramoops.mem_address=0xff018000 ramoops.mem
+[19:17:20] [QEMU] INFO         | Concatenated QEMU options: "D:\Downloads ve\PixelOS17_Portable\emulator\qemu\windows-x86_64\qemu-system-aarch64-headless.exe" -dns-server 8.8.8.8,1.1.1.1 -mem-path "
+[19:17:24] [QEMU] [    0.000000][    T0] Load bootconfig: 1706 bytes 65 nodes
+[19:17:24] [QEMU] [    0.000000][    T0] Kernel command line: console=ttynull stack_depot_disable=on cgroup_disable=pressure kasan.stacktrace=off kvm-arm.mode=protected bootconfig 8250.nr_uarts=1 no
+[19:17:24] [QEMU] [    0.000000][    T0] Unknown kernel command line parameters "no_timer_check earlyprintk=ttyAMA0 ndns=2 memmap=0x10000$0xff018000", will be passed to user space.
+[19:17:24] [QEMU] [    0.000000][    T0] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[19:17:24] [QEMU] [    0.000000][    T0] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[19:17:24] [QEMU] [    0.028882][    T0] LSM: initializing lsm=capability,landlock,safesetid,selinux,bpf
+[19:17:24] [QEMU] [    0.037796][    T0] SELinux:  Initializing.
+[19:17:26] [QEMU] [    2.739351][    T1] Freeing unused kernel memory: 4736K
+[19:17:28] [QEMU] [    4.916948][    T1] ksuinit::init[1]: Hello, KernelSU!
+[19:17:28] [QEMU] [    4.936118][    T1] ksuinit::init[1]: Loading kernelsu.ko..
+[19:17:28] [QEMU] [    4.958879][    T1] ksuinit::init[1]: load kernelsu with params ""
+[19:17:32] [QEMU] [    8.485896][    T1] KernelSU: feature: registered handler for selinux_hide (id=4)
+[19:17:32] [QEMU] [    8.545576][    T1] ksuinit::init[1]: init is init.real
+[19:17:32] [QEMU] [    8.700317][    T1] init: init first stage started!
+[19:17:32] [QEMU] [    8.731487][    T1] init: Loading module /lib/modules/virtio_dma_buf.ko with args ''
+[19:17:32] [QEMU] [    8.739948][    T1] init: Loaded kernel module /lib/modules/virtio_dma_buf.ko
+[19:17:32] [QEMU] [    8.743657][    T1] init: Loading module /lib/modules/virtio_mmio.ko with args ''
+[19:17:32] [QEMU] [    8.771943][    T1] init: Loaded kernel module /lib/modules/virtio_mmio.ko
+[19:17:32] [QEMU] [    8.773441][    T1] init: Loading module /lib/modules/virtio-rng.ko with args ''
+[19:17:32] [QEMU] [    8.791992][    T1] init: Loaded kernel module /lib/modules/virtio-rng.ko
+[19:17:32] [QEMU] [    8.793537][    T1] init: Loading module /lib/modules/virtio_blk.ko with args ''
+[19:17:32] [QEMU] [    8.940242][    T1] init: Loaded kernel module /lib/modules/virtio_blk.ko
+[19:17:32] [QEMU] [    8.941823][    T1] init: Loading module /lib/modules/virtio_console.ko with args ''
+[19:17:32] [QEMU] [    8.963265][    T1] init: Loaded kernel module /lib/modules/virtio_console.ko
+[19:17:32] [QEMU] [    8.965049][    T1] init: Loading module /lib/modules/virtio_pci_modern_dev.ko with args ''
+[19:17:32] [QEMU] [    8.980103][    T1] init: Loaded kernel module /lib/modules/virtio_pci_modern_dev.ko
+[19:17:32] [QEMU] [    8.981787][    T1] init: Loading module /lib/modules/virtio_pci_legacy_dev.ko with args ''
+[19:17:32] [QEMU] [    8.996270][    T1] init: Loaded kernel module /lib/modules/virtio_pci_legacy_dev.ko
+[19:17:32] [QEMU] [    8.997281][    T1] init: Loading module /lib/modules/virtio_pci.ko with args ''
+[19:17:32] [QEMU] [    9.104850][    T1] init: Loaded kernel module /lib/modules/virtio_pci.ko
+[19:17:32] [QEMU] [    9.107232][    T1] init: Loading module /lib/modules/vmw_vsock_virtio_transport.ko with args ''
+[19:17:32] [QEMU] [    9.123161][    T1] init: Loaded kernel module /lib/modules/vmw_vsock_virtio_transport.ko
+[19:17:32] [QEMU] [    9.125299][    T1] init: Loaded 9 modules from /lib/modules
+[19:17:32] [QEMU] [    9.128757][    T1] init: Loaded 9 kernel modules took 423 ms
+[19:17:32] [QEMU] [    9.141998][    T1] init: [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+[19:17:32] [QEMU] [    9.197759][    T1] init: Failed to read vbmeta partitions.
+[19:17:33] [QEMU] [    9.576388][    T1] init: [libfs_mgr] superblock s_max_mnt_count:65535,/dev/block/platform/a003c00.virtio_mmio/by-name/metadata
+[19:17:33] [QEMU] [    9.578618][    T1] init: [libfs_mgr] Filesystem on /dev/block/platform/a003c00.virtio_mmio/by-name/metadata was not cleanly shutdown; state flags: 0x1, incompat feature flags: 
+[19:17:33] [QEMU] [    9.620524][    T1] init: [libfs_mgr] check_fs(): mount(/dev/block/platform/a003c00.virtio_mmio/by-name/metadata,/metadata,ext4)=0: Success
+[19:17:33] [QEMU] [    9.644758][    T1] init: [libfs_mgr] umount_retry(): unmount(/metadata) succeeded
+[19:17:33] [QEMU] [    9.648091][    T1] init: [libfs_mgr] Not running /system/bin/e2fsck on /dev/block/vdd1 (executable not in system image)
+[19:17:33] [QEMU] [    9.659246][    T1] init: [libfs_mgr] fsck on /metadata took 79ms
+[19:17:33] [QEMU] [    9.675994][    T1] init: [libfs_mgr] __mount(source=/dev/block/platform/a003c00.virtio_mmio/by-name/metadata,target=/metadata,type=ext4)=0: Success
+[19:17:33] [QEMU] [    9.683727][    T1] init: Failed to copy /avb into /metadata/gsi/dsu/avb/: No such file or directory
+[19:17:33] [QEMU] [    9.743398][    T1] init: [libfs_mgr] Created logical partition system on device /dev/block/dm-0
+[19:17:33] [QEMU] [    9.755820][    T1] init: [libfs_mgr] Created logical partition vendor on device /dev/block/dm-1
+[19:17:33] [QEMU] [    9.768001][    T1] init: [libfs_mgr] Created logical partition system_dlkm on device /dev/block/dm-2
+[19:17:33] [QEMU] [    9.771462][    T1] init: DSU not detected, proceeding with normal boot
+[19:17:33] [QEMU] [    9.791122][    T1] init: [libfs_mgr] __mount(source=/dev/block/dm-0,target=/system,type=erofs)=-1: Invalid argument
+[19:17:33] [QEMU] [    9.794960][    T1] init: [libfs_mgr] superblock s_max_mnt_count:65535,/dev/block/dm-0
+[19:17:33] [QEMU] [    9.813738][    T1] init: [libfs_mgr] __mount(source=/dev/block/dm-0,target=/system,type=ext4)=0: Success
+[19:17:33] [QEMU] [    9.826391][    T1] init: Switching root to '/system'
+[19:17:33] [QEMU] [    9.867635][    T1] init: [libfs_mgr] __mount(source=/dev/block/dm-1,target=/vendor,type=erofs)=-1: Invalid argument
+[19:17:33] [QEMU] [    9.871468][    T1] init: [libfs_mgr] superblock s_max_mnt_count:65535,/dev/block/dm-1
+[19:17:33] [QEMU] [    9.887620][    T1] init: [libfs_mgr] __mount(source=/dev/block/dm-1,target=/vendor,type=ext4)=0: Success
+[19:17:33] [QEMU] [    9.913464][    T1] init: [libfs_mgr] __mount(source=/dev/block/dm-2,target=/system_dlkm,type=erofs)=0: Success
+[19:17:33] [QEMU] [   10.035203][    T1] init: Skipped setting INIT_AVB_VERSION (not in recovery mode)
+[19:17:34] [QEMU] [   11.134933][    T1] init: [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+[19:17:34] [QEMU] [   11.191217][    T1] init: DM_DEV_STATUS failed for system_ext: No such device or address
+[19:17:34] [QEMU] [   11.192452][    T1] init: Could not update logical partition
+[19:17:34] [QEMU] [   11.203451][    T1] init: DM_DEV_STATUS failed for system_ext: No such device or address
+[19:17:34] [QEMU] [   11.204478][    T1] init: Could not update logical partition
+[19:17:34] [QEMU] [   11.215437][    T1] init: DM_DEV_STATUS failed for product: No such device or address
+[19:17:34] [QEMU] [   11.216417][    T1] init: Could not update logical partition
+[19:17:34] [QEMU] [   11.225572][    T1] init: DM_DEV_STATUS failed for product: No such device or address
+[19:17:34] [QEMU] [   11.226948][    T1] init: Could not update logical partition
+[19:17:34] [QEMU] [   11.229056][    T1] init: Opening SELinux policy
+[19:17:34] [QEMU] [   11.321876][    T1] init: Loading SELinux policy
+[19:17:35] [QEMU] [   11.512821][    T1] SELinux:  policy capability network_peer_controls=1
+[19:17:35] [QEMU] [   11.513336][    T1] SELinux:  policy capability open_perms=1
+[19:17:35] [QEMU] [   11.514427][    T1] SELinux:  policy capability extended_socket_class=1
+[19:17:35] [QEMU] [   11.514812][    T1] SELinux:  policy capability always_check_network=0
+[19:17:35] [QEMU] [   11.515243][    T1] SELinux:  policy capability cgroup_seclabel=0
+[19:17:35] [QEMU] [   11.515816][    T1] SELinux:  policy capability nnp_nosuid_transition=1
+[19:17:35] [QEMU] [   11.516192][    T1] SELinux:  policy capability genfs_seclabel_symlinks=0
+[19:17:35] [QEMU] [   11.516564][    T1] SELinux:  policy capability ioctl_skip_cloexec=0
+[19:17:35] [QEMU] [   11.516951][    T1] SELinux:  policy capability userspace_initial_context=0
+[19:17:35] [QEMU] [   11.517386][    T1] SELinux: policy capability memfd_class=1
+[19:17:35] [QEMU] [   11.517732][    T1] SELinux: policy capability genfs_seclabel_wildcard=0
+[19:17:35] [QEMU] [   11.518232][    T1] SELinux:  unknown policy capability 9
+[19:17:35] [QEMU] [   11.519422][    T1] SELinux:  unknown policy capability 12
+[19:17:35] [QEMU] [   11.590572][   T42] audit: type=1403 audit(1796127454.928:2): auid=4294967295 ses=4294967295 lsm=selinux res=1
+[19:17:41] [BOOT] Đang chờ ADB (20s/360s)... | [   11.590572][   T42] audit: type=1403 audit(1796127454.928:2): auid=4294967295 ses=4294967295 lsm=selinux res=1
+[19:18:03] [BOOT] Đang chờ ADB (40s/360s)... | [   11.590572][   T42] audit: type=1403 audit(1796127454.928:2): auid=4294967295 ses=4294967295 lsm=selinux res=1
+[19:18:05] [AUTO-FALLBACK] Phát hiện lỗi/treo (STALL_AFTER_1403: QEMU bị treo >30s sau 'audit: type=1403' (init second_stage không khởi chạy; thường do -accel tcg,thread=multi hoặc hook KernelSU).). Đang dọn dẹp và thử lại tự động ở Chế Độ An Toàn...
+[19:18:05] [AUTO-FALLBACK] Chuyển ramdisk sang Stock (ramdisk_stock.img) + Ranchu Single-Thread để đảm bảo vào Android.
+[19:18:07] [SAFE-FALLBACK] Khởi chạy qemu-system-aarch64-headless.exe (API 37, 3 nhân, 3072 MB, ramdisk=ramdisk_stock.img, machine=ranchu, cpu=cortex-a57, tcg=single, gpu=swiftshader_indirect, profile=ranchu_safe, selinux=permissive)
+[19:18:07] [QEMU] DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps = on
+[19:18:07] [QEMU] DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps2 = on
+[19:18:07] [QEMU] DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: AndroidbootProps2 (guest) = on
+[19:18:07] [QEMU] DEBUG   | emuglConfig_init: gpu_mode_requested: swiftshader, no_window: 1
+[19:18:07] [QEMU] DEBUG   | Crash dump message: 'emuglConfig_init: gpu_mode_requested: swiftshader, no_window: 1'
+[19:18:07] [QEMU] INFO         | emuglConfig_init: vulkan_mode_selected:swiftshader gles_mode_selected:swiftshader
+[19:18:07] [QEMU] DEBUG   | emuglConfig_init: GPU emulation enabled using Vulkan:'swiftshader' GLES:'swiftshader' modes
+[19:18:07] [QEMU] DEBUG   | Crash dump message: 'emuglConfig_init: GPU emulation enabled using Vulkan:'swiftshader' GLES:'swiftshader' modes'
+[19:18:07] [QEMU] ERROR        | Setting read-only feature 'GLAsyncSwap' to '0'
+[19:18:07] [QEMU] INFO         |   androidboot.boot_devices=a003600.virtio_mmio
+[19:18:07] [QEMU] INFO         |   androidboot.dalvik.vm.heapsize=576m
+[19:18:07] [QEMU] INFO         |   androidboot.debug.hwui.renderer=skiagl
+[19:18:07] [QEMU] INFO         |   androidboot.debug.sf.nobootanimation=1
+[19:18:07] [QEMU] INFO         |   androidboot.hardware=ranchu
+[19:18:07] [QEMU] INFO         |   androidboot.hardware.gltransport=pipe
+[19:18:07] [QEMU] INFO         |   androidboot.logcat=*:V
+[19:18:07] [QEMU] INFO         |   androidboot.opengles.version=196608
+[19:18:07] [QEMU] INFO         |   androidboot.qemu=1
+[19:18:08] [QEMU] INFO         |   androidboot.qemu.adb.pubkey=QAAAANn4Y/GX+OaCau1sM33HdSmQVddHrxUFjyYY1z9DbMr3MdNhsntUetRXO3plgOhM8ioxkRcjxwOpRMxedDtO98sKqGP1ZyyGtNuTlrWtlSxvxs1FuUKvky3dSBuY0xsfBcl
+[19:18:08] [QEMU] INFO         |   androidboot.qemu.avd_name=PixelOS17
+[19:18:08] [QEMU] INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+[19:18:08] [QEMU] INFO         |   androidboot.qemu.camera_protocol_ver=1
+[19:18:08] [QEMU] INFO         |   androidboot.qemu.cpuvulkan.version=4210688
+[19:18:08] [QEMU] INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+[19:18:08] [QEMU] INFO         |   androidboot.qemu.gltransport.name=pipe
+[19:18:08] [QEMU] INFO         |   androidboot.qemu.hwcodec.avcdec=2
+[19:18:08] [QEMU] INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+[19:18:08] [QEMU] INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+[19:18:08] [QEMU] INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+[19:18:08] [QEMU] INFO         |   androidboot.qemu.skin=720x1600
+[19:18:08] [QEMU] INFO         |   androidboot.qemu.virtiowifi=1
+[19:18:08] [QEMU] INFO         |   androidboot.qemu.vsync=60
+[19:18:08] [QEMU] INFO         |   androidboot.selinux=permissive
+[19:18:08] [QEMU] INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+[19:18:08] [QEMU] INFO         |   androidboot.veritymode=enforcing
+[19:18:08] [QEMU] INFO         | Android bootconfig:
+[19:18:08] [QEMU] INFO         |   androidboot.boot_devices="a003600.virtio_mmio"
+[19:18:08] [QEMU] INFO         |   androidboot.dalvik.vm.heapsize="576m"
+[19:18:08] [QEMU] INFO         |   androidboot.debug.hwui.renderer="skiagl"
+[19:18:08] [QEMU] INFO         |   androidboot.debug.sf.nobootanimation="1"
+[19:18:08] [QEMU] INFO         |   androidboot.hardware="ranchu"
+[19:18:08] [QEMU] INFO         |   androidboot.hardware.gltransport="pipe"
+[19:18:08] [QEMU] INFO         |   androidboot.logcat="*:V"
+[19:18:08] [QEMU] INFO         |   androidboot.opengles.version="196608"
+[19:18:08] [QEMU] INFO         |   androidboot.qemu="1"
+[19:18:08] [QEMU] INFO         |   androidboot.qemu.adb.pubkey="QAAAANn4Y/GX+OaCau1sM33HdSmQVddHrxUFjyYY1z9DbMr3MdNhsntUetRXO3plgOhM8ioxkRcjxwOpRMxedDtO98sKqGP1ZyyGtNuTlrWtlSxvxs1FuUKvky3dSBuY0xsfBc
+[19:18:08] [QEMU] INFO         |   androidboot.qemu.avd_name="PixelOS17"
+[19:18:08] [QEMU] INFO         |   androidboot.qemu.camera_hq_edge_processing="0"
+[19:18:08] [QEMU] INFO         |   androidboot.qemu.camera_protocol_ver="1"
+[19:18:08] [QEMU] INFO         |   androidboot.qemu.cpuvulkan.version="4210688"
+[19:18:08] [QEMU] INFO         |   androidboot.qemu.gltransport.drawFlushInterval="800"
+[19:18:08] [QEMU] INFO         |   androidboot.qemu.gltransport.name="pipe"
+[19:18:08] [QEMU] INFO         |   androidboot.qemu.hwcodec.avcdec="2"
+[19:18:08] [QEMU] INFO         |   androidboot.qemu.hwcodec.hevcdec="2"
+[19:18:08] [QEMU] INFO         |   androidboot.qemu.hwcodec.vpxdec="2"
+[19:18:08] [QEMU] INFO         |   androidboot.qemu.settings.system.screen_off_timeout="2147483647"
+[19:18:08] [QEMU] INFO         |   androidboot.qemu.skin="720x1600"
+[19:18:08] [QEMU] INFO         |   androidboot.qemu.virtiowifi="1"
+[19:18:08] [QEMU] INFO         |   androidboot.qemu.vsync="60"
+[19:18:08] [QEMU] INFO         |   androidboot.selinux="permissive"
+[19:18:08] [QEMU] INFO         |   androidboot.serialno="EMULATOR37X3X10X0"
+[19:18:08] [QEMU] INFO         |   androidboot.veritymode="enforcing"
+[19:18:08] [QEMU] INFO         | 	 argv[83] = "8250.nr_uarts=1 no_timer_check console=ttyAMA0,38400 keep_bootcon earlyprintk=ttyAMA0 ndns=2 loop.max_part=7 ramoops.mem_address=0xff018000 ramoops.mem
+[19:18:08] [QEMU] INFO         | Concatenated QEMU options: "D:\Downloads ve\PixelOS17_Portable\emulator\qemu\windows-x86_64\qemu-system-aarch64-headless.exe" -dns-server 8.8.8.8,1.1.1.1 -mem-path "
+[19:18:08] [QEMU] DEBUG   | android_hw_fingerprint_init: fingerprint qemud listen service initialized
+[19:18:09] [WATCHDOG] Cảnh báo: Emulator đã dừng đột ngột (code=0).
+[19:18:09] [LỖI VM] QEMU lỗi khởi động: D:\Downloads ve\PixelOS17_Portable\emulator\qemu\windows-x86_64\qemu-system-aarch64-headless.exe: PCI bus not available for virtio-snd-pci
+
