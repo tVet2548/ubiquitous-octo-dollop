@@ -1,0 +1,60 @@
+name: Extract 135.zip and Push
+
+on:
+  workflow_dispatch: # Cho phép chạy thủ công bằng tay trên tab Actions
+  push:
+    paths:
+      - '**/135.zip' # Tự động chạy khi có file 135.zip được push lên
+
+permissions:
+  contents: write # Cấp quyền write để push và xóa file trên repo
+
+jobs:
+  extract-and-push:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Refresh branch
+        run: |
+          BRANCH_NAME=${GITHUB_REF#refs/heads/}
+          git fetch origin "$BRANCH_NAME"
+          git reset --hard "origin/$BRANCH_NAME"
+
+      - name: Find 135.zip, unzip and remove zip
+        run: |
+          # Tìm tất cả file có tên 135.zip trong repo
+          ZIP_FILES=$(find . -type f -name "135.zip" -not -path '*/.*')
+          
+          if [ -z "$ZIP_FILES" ]; then
+            echo "Không tìm thấy file 135.zip nào."
+            exit 0
+          fi
+
+          # Giải nén vào đúng thư mục chứa file zip đó, sau đó xóa file zip
+          while IFS= read -r zip_path; do
+            echo "Đang giải nén: $zip_path"
+            target_dir=$(dirname "$zip_path")
+            unzip -o "$zip_path" -d "$target_dir"
+            rm -f "$zip_path"
+          done <<< "$ZIP_FILES"
+
+      - name: Commit and Push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+
+          git add -A
+
+          if git diff --staged --quiet; then
+            echo "Không có thay đổi nào để commit."
+            exit 0
+          fi
+
+          git commit -m "chore: extract 135.zip and remove archive"
+          git push origin HEAD
+          
